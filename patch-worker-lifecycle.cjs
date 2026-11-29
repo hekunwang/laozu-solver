@@ -32,6 +32,9 @@ function mainRunner(catalog, request, options = {}) {
 }
 function workerRunner(catalog, request, options = {}) {
   if (options.forceMainThread || typeof Worker === 'undefined') return ts(catalog, request, options);
+  // Expedition grades are exposed to catalog inspectors, but the solver never reads them.
+  const solverCatalog = {};
+  for (const key of Object.keys(catalog)) if (key !== 'scoreTiers') solverCatalog[key] = catalog[key];
   const count = Math.max(1, Math.min(K1, Math.floor(Number(options.threads) || St())));
   const fillFirst = (request.objective?.fillBonus ?? 0) > 0;
   const records = [], results = [], progress = new Map(), timers = new Set();
@@ -74,12 +77,28 @@ function workerRunner(catalog, request, options = {}) {
     } catch (error) { fail(error); }
   };
   const check = () => { if (!launching && !closed && !fallback && records.every(record => record.done)) complete(); };
+  const rememberBest = (record, item) => {
+    if (!valid(item.best)) return;
+    record.lastValid = item;
+    const points = record.milestones, previous = points[points.length - 1];
+    const best = item.best;
+    if (previous && previous.score === best.score && previous.filledCells === best.filledCells) return;
+    // Progress messages already carry the physical layout. Keep observed improvements
+    // at their actual reporting times, using the solver's milestone retention limit.
+    points.push({...best, ms:item.elapsedMs, iterations:item.iterations});
+    if (points.length > Yn) record.milestones = points.filter((_, index) => index % 2 === 0 || index === points.length - 1);
+  };
   const salvage = record => {
-    const item = progress.get(record.id), best = item?.best;
-    if (!valid(best)) return;
+    const item = record.lastValid;
+    if (!item) return;
+    const best = item.best, milestones = record.milestones;
+    const history = milestones.map(({ms, score, filledCells}) => ({ms, score, filledCells}));
+    if (item.elapsedMs > history[history.length - 1].ms) {
+      history.push({ms:item.elapsedMs, score:best.score, filledCells:best.filledCells});
+    }
     results.push({...best, iterations: item.iterations || 0, elapsedMs: item.elapsedMs || 0,
       stopped: true, seed: (request.seed ?? 1) + record.id * 7919,
-      usableCells: la(request.board), history: [], milestones: [], drift: 0,
+      usableCells: la(request.board), history, milestones, drift: 0,
       unusedByEquip: [], unplacedThatFit: 0, candidateCount: 0, prunedCount: 0, partial: true});
   };
   const failed = record => {
@@ -90,7 +109,8 @@ function workerRunner(catalog, request, options = {}) {
   for (let id = 0; id < count; id++) {
     let worker;
     try { worker = new In(); } catch { break; }
-    const record = {id, worker, ready: false, done: false, failed: false, readyTimer: null};
+    const record = {id, worker, ready: false, done: false, failed: false, readyTimer: null,
+      lastValid: null, milestones: []};
     records.push(record);
     record.readyTimer = timer(() => failed(record), wn);
     worker.onmessage = event => {
@@ -100,11 +120,12 @@ function workerRunner(catalog, request, options = {}) {
         if (message.type === 'ready') {
           if (record.ready) return;
           record.ready = true; clear(record.readyTimer); tell({mode:'worker',threads:records.length});
-          worker.postMessage({type:'solve',catalog,request:{...request,seed:(request.seed ?? 1)+id*7919,thread:id}});
+          worker.postMessage({type:'solve',catalog:solverCatalog,request:{...request,seed:(request.seed ?? 1)+id*7919,thread:id}});
           if (stopped) worker.postMessage({type:'stop'});
         } else if (message.type === 'progress') {
           const value = message.progress;
           if (!value || !Number.isFinite(value.bestScore)) return;
+          rememberBest(record, value);
           progress.set(id, {...value, thread:id});
           const best = Xn(progress.values(), fillFirst);
           if (best) options.onProgress?.({...best,iterations:[...progress.values()].reduce((sum,item)=>sum+(item.iterations||0),0)});

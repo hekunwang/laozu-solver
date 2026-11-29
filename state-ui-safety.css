@@ -2,6 +2,8 @@
 .state-ui-model-controls p{margin:8px 0 0}
 .state-ui-persistence button{margin:6px 6px 0 0}
 .state-ui-result-stale{padding:10px;border:1px solid #c28b44;border-radius:6px;background:#fff4d9;white-space:normal}
+dialog.import-backdrop{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:inherit}
+dialog.import-backdrop::backdrop{background:transparent}
 @media(max-width:640px){.state-ui-persistence button{min-height:36px}}
 html.state-ui-keyboard-open,html.state-ui-keyboard-open .import-scroll,html.state-ui-keyboard-open .talent-ocr-inner{scroll-behavior:auto!important}
 html.state-ui-keyboard-open .bottom-nav{display:none}

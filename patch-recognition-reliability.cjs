@@ -148,61 +148,136 @@ function resolveScreenshotWorkerUrl(reference){
 }
 
 function createScreenshotRecognitionJob(imageData,options={}){
-  let worker=null,blobUrl=null,timer=null,started=false,settled=false,resolveJob,rejectJob;
+  let worker=null,blobUrl=null,abort=null,timeout=null,workerReady=false,started=false,settled=false;
+  let resolveJob,rejectJob,resolveReady;
   const promise=new Promise((resolve,reject)=>{resolveJob=resolve;rejectJob=reject;});
+  const ready=new Promise(resolve=>{resolveReady=resolve;});
   const failure=(code,message)=>Object.assign(new Error(message),{code});
-  const releaseBlob=()=>{
-    if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
-  };
-  const discardWorker=()=>{
-    if(worker){worker.onmessage=worker.onerror=worker.onmessageerror=null;worker.terminate();worker=null;}
-    releaseBlob();
-  };
-  const finish=(result,error)=>{
-    if(settled)return;settled=true;if(timer!==null)clearTimeout(timer);
-    discardWorker();
-    error?rejectJob(error):resolveJob(result);
-  };
+  function armTimeout(){
+    clearTimeout(timeout);
+    timeout=setTimeout(()=>finish(null,failure('RECOGNITION_TIMEOUT','截图识别超时，请校正网格后重试，或手工录入法宝')),
+      imageData?20000:30000);
+  }
+  function discardWorker(){
+    if(worker){
+      worker.onmessage=worker.onerror=worker.onmessageerror=null;
+      worker.terminate();worker=null;
+    }
+    if(blobUrl!==null){URL.revokeObjectURL(blobUrl);blobUrl=null;}
+  }
+  function finish(result,error){
+    if(settled)return;
+    settled=true;clearTimeout(timeout);abort?.abort();discardWorker();resolveReady(false);
+    if(error)rejectJob(error);else resolveJob(result);
+  }
+  function sendImage(){
+    if(!imageData||!workerReady||started||settled)return;
+    started=true;
+    try{worker.postMessage({type:'recognize',width:imageData.width,height:imageData.height,
+      pixels:imageData.data,grid:options.grid||null,signatures:Ba(),review:options.review});}
+    catch{finish(null,failure('RECOGNITION_WORKER_ERROR','截图识别失败，请重试或手工录入法宝'));}
+  }
   const unavailable=()=>finish(null,failure('RECOGNITION_WORKER_UNAVAILABLE','截图识别不可用，请手工录入法宝'));
-  timer=setTimeout(()=>finish(null,failure('RECOGNITION_TIMEOUT','截图识别超时，请校正网格后重试，或手工录入法宝')),20000);
-  const launch=()=>{
-    const packed=blobUrl!==null;
-    // Sites with a worker-src policy that excludes blob: use the byte-identical
-    // static Worker. Only retry before any pixels have been sent for recognition.
-    const startupFailure=()=>{
-      if(!packed){unavailable();return;}
-      discardWorker();launch();
-    };
+  let url;
+  // Some WebViews reject Worker script URLs but accept a Blob. Fetch only the
+  // same immutable asset, before the first recognition message has been sent.
+  async function attemptBlob(){
     try{
-      worker=packed?new Worker(blobUrl,{name:'laozu-screenshot-recognition'}):
-        new Worker(resolveScreenshotWorkerUrl(SCREENSHOT_RECOGNITION_WORKER_URL),{name:'laozu-screenshot-recognition'});
-    }catch{startupFailure();return;}
+      abort=new AbortController();
+      const response=await fetch(url,{mode:'same-origin',redirect:'error',signal:abort.signal});
+      if(!response.ok)throw Error('Recognition asset unavailable');
+      const bytes=await response.arrayBuffer();
+      if(settled)return;
+      blobUrl=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));
+      launch(blobUrl,false);
+    }catch{unavailable();}
+  }
+  function launch(script,allowFallback){
+    const failed=()=>{
+      if(settled)return;
+      if(workerReady){finish(null,failure('RECOGNITION_WORKER_ERROR','后台识别中断，请重试或手工录入法宝'));return;}
+      discardWorker();
+      if(allowFallback)attemptBlob();else unavailable();
+    };
+    try{worker=new Worker(script,{name:'laozu-screenshot-recognition'});}catch{failed();return;}
     const instance=worker;
     worker.onmessage=event=>{
-      if(settled||worker!==instance)return;const message=event.data;
-      if(message?.type==='ready'){
-        if(started)return;started=true;releaseBlob();
-        try{worker.postMessage({type:'recognize',width:imageData.width,height:imageData.height,pixels:imageData.data,grid:options.grid||null,signatures:Ba()});}
-        catch{finish(null,failure('RECOGNITION_WORKER_ERROR','截图识别失败，请重试或手工录入法宝'));}return;
-      }
-      if(message?.type==='phase'){options.onPhase?.(message.phase);return;}
-      if(message?.type==='done'&&started){finish(message);return;}
-      if(message?.type==='error')finish(null,failure('RECOGNITION_ERROR',message.message||'截图识别失败，请校正网格后重试'));
-    };
-    worker.onerror=worker.onmessageerror=()=>{
       if(settled||worker!==instance)return;
-      if(started)finish(null,failure('RECOGNITION_WORKER_ERROR','后台识别中断，请重试或手工录入法宝'));
-      else startupFailure();
+      const message=event.data;
+      if(message?.type==='ready'){
+        workerReady=true;resolveReady(true);sendImage();
+      }else if(message?.type==='phase')options.onPhase?.(message.phase);
+      else if(message?.type==='done'&&started)finish(message);
+      else if(message?.type==='error')finish(null,failure('RECOGNITION_ERROR',message.message||'截图识别失败'));
     };
-  };
-  if(typeof Worker==='undefined')unavailable();
-  else{
-    if(SCREENSHOT_RECOGNITION_WORKER_URL!=='inline:gear'&&typeof packedGearWorkerUrl==='function'){
-      try{blobUrl=packedGearWorkerUrl();}catch{blobUrl=null;}
-    }
-    launch();
+    worker.onerror=worker.onmessageerror=()=>{if(worker===instance)failed();};
   }
-  return {promise,cancel:()=>finish(null,failure('RECOGNITION_CANCELLED','截图识别已取消'))};
+  armTimeout();
+  try{
+    url=resolveScreenshotWorkerUrl(SCREENSHOT_RECOGNITION_WORKER_URL);
+    if(typeof Worker==='function')launch(url,true);else unavailable();
+  }catch{unavailable();}
+  return {promise,ready,submit(data,settings){
+    if(settled||imageData)return false;
+    imageData=data;options=settings;armTimeout();sendImage();return true;
+  },cancel:()=>finish(null,failure('RECOGNITION_CANCELLED','截图识别已取消'))};
+}
+
+let screenshotRecognitionWarmup=null,screenshotRecognitionUsed=false;
+function createIdleScreenshotRecognition(){
+  if(screenshotRecognitionWarmup)return screenshotRecognitionWarmup.ready;
+  const warmup=createScreenshotRecognitionJob();
+  screenshotRecognitionWarmup=warmup;
+  // Turn a speculative failure or expiry into a fresh attempt on selection.
+  warmup.promise.catch(()=>{
+    if(screenshotRecognitionWarmup===warmup)screenshotRecognitionWarmup=null;
+  });
+  return warmup.ready;
+}
+
+function preloadScreenshotRecognition(){
+  // On the first PWA visit the installer can put the same fingerprinted script
+  // into cache. An eager document Worker would compete for that download.
+  if(window.prepareFabaoOfflineRecognition?.(()=>{
+    if(!screenshotRecognitionUsed)createIdleScreenshotRecognition();
+  }))return;
+  return createIdleScreenshotRecognition();
+}
+
+function startScreenshotRecognition(imageData,options={}){
+  screenshotRecognitionUsed=true;
+  const warmup=screenshotRecognitionWarmup;
+  screenshotRecognitionWarmup=null;
+  return warmup?.submit(imageData,options)?warmup:createScreenshotRecognitionJob(imageData,options);
+}
+
+function scheduleScreenshotRecognitionWarmup(){
+  // Let the newly mounted controls paint before any recognition request.
+  const warm=()=>{if(!screenshotRecognitionUsed)preloadScreenshotRecognition();};
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(warm));
+  else setTimeout(warm,0);
+  window.addEventListener('pagehide',()=>{
+    const warmup=screenshotRecognitionWarmup;
+    screenshotRecognitionWarmup=null;
+    warmup?.cancel();
+  });
+}
+
+function reviewScreenshotInWorker(action,argument){
+  const result=v1.value,image=V,choices=d1.value;
+  if(!result||!image||me.value||!['ox','oy','pw','ph'].every(key=>re.value?.[key]===result.grid[key]))return;
+  const job=startScreenshotRecognition(image.data,{review:{action,argument,result,choices}});
+  importRecognitionJob=job;me.value='候选核对中…';
+  const current=()=>importRecognitionJob===job&&V===image;
+  job.promise.then(output=>{
+    if(!current())return;
+    importRecognitionJob=null;me.value=null;
+    if(v1.value!==result||d1.value!==choices)return;
+    v1.value=output.result;N1.value=output.reviewError||'';
+  }).catch(error=>{
+    if(!current())return;
+    importRecognitionJob=null;me.value=null;N1.value=error.message;
+  });
 }
 
 function recognizeScreenshotInWorker(){
@@ -211,7 +286,7 @@ function recognizeScreenshotInWorker(){
   const image=V,sourceGrid=re.value,grid={...sourceGrid},generation=h0,run=importRecognitionRun;
   const current=()=>generation===h0&&run===importRecognitionRun&&V===image&&re.value===sourceGrid&&['ox','oy','pw','ph'].every(key=>sourceGrid[key]===grid[key]);
   N1.value=null;me.value='识别中…';
-  const job=createScreenshotRecognitionJob(image.data,{grid});importRecognitionJob=job;
+  const job=startScreenshotRecognition(image.data,{grid});importRecognitionJob=job;
   job.promise.then(output=>{
     if(!current())return;importRecognitionJob=null;
     re.value=output.result.grid;d1.value=output.choices;v1.value=output.result;me.value=null;F0.value++;
@@ -221,12 +296,12 @@ function recognizeScreenshotInWorker(){
 }
 
 async function importScreenshotInWorker(file){
-  const generation=++h0;screenshotTalentReview.start(file);cancelImportRecognition();Pe?.cancel();Pe=null;
+  const generation=++h0;cancelImportPointer?.();screenshotTalentReview.start(file);cancelImportRecognition();Pe?.cancel();Pe=null;
   E1.value=false;V=null;re.value=null;v1.value=null;d1.value={};N1.value=null;importPreviewExpanded.value=false;me.value='读取图片…';
   let image;try{image=await sl(file);}catch{if(generation===h0){me.value=null;N1.value='无法读取该图片，请换一张 PNG / JPG 截图';}return;}
   if(generation!==h0)return;V=image;me.value='自动定位网格…';E1.value=true;
   const current=()=>generation===h0&&V===image;
-  const job=createScreenshotRecognitionJob(image.data,{onPhase:phase=>{if(current())me.value=phase==='fit'?'自动定位网格…':'识别法宝与觉醒…';}});Pe=job;
+  const job=startScreenshotRecognition(image.data,{onPhase:phase=>{if(current())me.value=phase==='fit'?'自动定位网格…':'识别法宝与觉醒…';}});Pe=job;
   job.promise.then(output=>{
     if(!current())return;Pe=null;E1.value=false;re.value=output.result.grid;B0.value=output.fit?.converged??false;d1.value=output.choices;v1.value=output.result;me.value=null;F0.value++;
   }).catch(error=>{
@@ -241,22 +316,34 @@ function recognitionWorkerHandler(event){
     const bitmap=qa({width:message.width,height:message.height,data:message.pixels});
     bitmap.stableGlyphRefinements=new Set();
     self.postMessage({type:'phase',phase:'fit'});
-    const fit=message.grid?null:zr(bitmap),grid=message.grid||fit.grid;
+    if(message.review){
+      const {result,choices,action,argument}=message.review;
+      V={bitmap};re.value=result.grid;d1.value=choices;v1.value=result;me.value=null;
+      if(action==='open')screenshotOpenSuggestions(argument);
+      else if(action==='choose')screenshotChooseSuggestion(argument);
+      else if(action==='undo')screenshotUndoSuggestion();
+      else throw Error('未知候选操作');
+      self.postMessage({type:'done',result:v1.value,reviewError:N1.value});return;
+    }
+    const cropped=croppedBoardGrid(bitmap);
+    const fit=message.grid?null:cropped?{grid:cropped,converged:true}:zr(bitmap);
+    const grid=message.grid?(cropped?{...cropped,...message.grid}:message.grid):fit.grid;
     self.postMessage({type:'phase',phase:'recognize'});
-    const result=awAttachScreenshot(bitmap,Jr(bitmap,grid,fit?.converged===true)),choices={};
+    const result=awAttachScreenshot(bitmap,cropped?recognizeScreenshotAtGrid(bitmap,grid):Jr(bitmap,grid,fit?.converged===true)),choices={};
     for(const group of result.groups)if(!group.impossible)group.clusters.forEach((cluster,index)=>{const known=Er(cluster.signature,group.candidates);if(known)choices[group.key+'#'+index]={equipId:known.equip.id,source:known.source};});
     V={bitmap};re.value=result.grid;d1.value=choices;v1.value=result;me.value=null;screenshotAutoOpenSuggestions();
     self.postMessage({type:'done',fit,result:v1.value,choices:d1.value});
   }catch(error){self.postMessage({type:'error',message:error?.message||'截图识别失败'});}
 }
 
-module.exports=function patchRecognitionReliability({app,change,emitWorker}){
+module.exports=function patchRecognitionReliability({app,change,emitWorker,catalog,awakening}){
   if(typeof emitWorker!=='function')throw Error('Recognition build requires emitWorker({source}) -> relative URL');
   // Corrupt learned signatures must never turn a NaN distance into a match.
   app=change(app,'Array.isArray(s.sig)&&s.sig.length===48','Array.isArray(s.sig)&&s.sig.length===48&&s.sig.every(Number.isFinite)');
   app=change(app,'filter(c=>c.d!==null);if(!i.length)return null;','filter(c=>c.d!==null&&Number.isFinite(c.d));if(!i.length)return null;');
   const old='function Jr(t,e){const s=refineGridPair(t,e,gs),';
   app=change(app,old,'const recognitionEvidenceCache=new WeakMap();\n'+recognitionGridEvidence.toString()+'\n'+alignCompressedRecognitionGrid.toString()+'\n'+compressedIdentityContradicts.toString()+'\n'+selectRecognitionGrid.toString()+'\n'+recoverIncompleteRecognitionGrid.toString()+'\nfunction Jr(t,e,auto=false){const grid=selectRecognitionGrid(t,e,refineGridPair(t,e,gs)),result=recognizeScreenshotAtGrid(t,grid);return auto?recoverIncompleteRecognitionGrid(t,result,recognizeScreenshotAtGrid):result;}\nfunction recognizeScreenshotAtGrid(t,s){const ');
+  app=require('./patch-cropped-board-recognition.cjs')({app,change});
   app=change(app,'T=$=>({...k,status:"ok",equip:$.eq,',
     'T=$=>compressedIdentityContradicts(p.sig,$.eq.id,s)?M("低清图标与候选身份矛盾，请换清晰截图或手工确认"):({...k,status:"ok",equip:$.eq,');
   app=change(app,'importRecognitionTimer=null,importRecognitionRun=0;','importRecognitionTimer=null,importRecognitionRun=0,importRecognitionJob=null;');
@@ -270,20 +357,24 @@ module.exports=function patchRecognitionReliability({app,change,emitWorker}){
   replaceRange('const Ur=1500,Gr=function recognitionGridJob', ',Le=ce.geometry', '');
   app=change(app,',Le=ce.geometry,Y=ce.thresholds','const Le=ce.geometry,Y=ce.thresholds');
   if(/\b(?:Gr|Nr|xa|ps|Ur)\b/.test(app))throw Error('A caller still references the removed fit-only Worker');
-  app=change(app,'let V=null;',resolveScreenshotWorkerUrl.toString()+'\n'+createScreenshotRecognitionJob.toString()+'\nlet V=null;');
-  app=change(app,'const Dl=(t,e)=>',"if(typeof SCREENSHOT_RECOGNITION_WORKER_URL!=='undefined'){window.laozuLocal.recognitionWorkerUrl=SCREENSHOT_RECOGNITION_WORKER_URL;window.laozuLocal.createRecognitionJob=createScreenshotRecognitionJob;}\nconst Dl=(t,e)=>");
+  const warmupRuntime=[
+    resolveScreenshotWorkerUrl,createScreenshotRecognitionJob,createIdleScreenshotRecognition,
+    preloadScreenshotRecognition,startScreenshotRecognition,scheduleScreenshotRecognitionWarmup
+  ].map(fn=>fn.toString()).join('\n');
+  app=change(app,'let V=null;','let screenshotRecognitionWarmup=null,screenshotRecognitionUsed=false;\n'+warmupRuntime+'\nlet V=null;');
+  app=change(app,'tl=()=>{Ta(),L1.value=!0}', 'tl=()=>{Ta(),L1.value=!0;preloadScreenshotRecognition()}');
+  app=change(app,'Ka(r(Pl,{}),Ha);','Ka(r(Pl,{}),Ha);scheduleScreenshotRecognitionWarmup();');
+  app=change(app,'const Dl=(t,e)=>',"window.laozuLocal.recognitionWorkerUrl=SCREENSHOT_RECOGNITION_WORKER_URL;window.laozuLocal.createRecognitionJob=startScreenshotRecognition;\nconst Dl=(t,e)=>");
   // Capture the completed recognition implementation. The Worker has isolated,
   // memory-only state and receives only the picture and learned signatures.
-  const start=app.indexOf('var g0'),end=app.lastIndexOf(',Ha=document.getElementById');
-  if(start<0||end<start)throw Error('Recognition Worker bundle boundary changed');
-  const workerSource="'use strict';const B=(object,key,value)=>(object[key]=value);const workerStorage=new Map();const localStorage={getItem:key=>workerStorage.get(key)??null,setItem:(key,value)=>workerStorage.set(key,String(value)),removeItem:key=>workerStorage.delete(key)};const window={matchMedia:()=>({matches:false}),addEventListener:()=>{}};\n"+app.slice(start,end)+';\nself.onmessage='+recognitionWorkerHandler.toString()+";self.postMessage({type:'ready'});";
+  const workerSource=require('./gear-worker-package.cjs').makeGearWorker(app,recognitionWorkerHandler,catalog,awakening);
   // Only the build emits this isolated source. It does not import the page app,
   // execute its DOM mount, or contain another inline copy of itself. The public
-  // page requests the same-origin static asset only when recognition starts.
+  // page warms the same-origin asset after the main interface mounts.
   const workerUrl=emitWorker({source:workerSource});
   if(typeof workerUrl!=='string'||!workerUrl.trim())throw Error('emitWorker must return the recognition Worker URL');
   app=change(app,'let V=null;','const SCREENSHOT_RECOGNITION_WORKER_URL='+JSON.stringify(workerUrl)+';\nlet V=null;');
-  return app;
+  return require('./gear-worker-package.cjs').makeGearPage(app,reviewScreenshotInWorker);
 };
 module.exports.recognitionGridEvidence=recognitionGridEvidence;
 module.exports.selectRecognitionGrid=selectRecognitionGrid;

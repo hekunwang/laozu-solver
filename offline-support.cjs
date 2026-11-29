@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const fingerprintedAsset = /^assets\/[^/]+\.[a-f0-9]{12}\.(?:js|css|png)$/;
 
 // Serialized as the browser service worker. Cache names include the full scope.
 function offlineWorker(config) {
@@ -15,6 +16,7 @@ function offlineWorker(config) {
     // directly, retaining the fixed cache key and HTML integrity digest.
     fetchUrl: row.name === 'index.html' ? base : new URL(row.name, base).href}));
   const allowed = new Set(resources.map(row => row.url));
+  const gear = resources.find(row => /^assets\/recognition-worker\.[a-f0-9]{12}\.js$/.test(row.name));
   const clientPages = new Map();
   async function complete() {
     if (!(await caches.has(cacheName))) return false;
@@ -23,9 +25,16 @@ function offlineWorker(config) {
   }
   async function download(cache, rows) {
     return Promise.allSettled(rows.map(async row => {
-      const response = await fetch(new Request(row.fetchUrl, {
-        cache: 'reload', credentials: 'same-origin', integrity: row.integrity
+      const load = mode => fetch(new Request(row.fetchUrl, {
+        cache: mode, credentials: 'same-origin', integrity: row.integrity
       }));
+      // A fingerprinted asset may already be in the HTTP
+      // cache from this navigation. Fetch still verifies its full SRI digest.
+      let response;
+      if (/^assets\/[^/]+\.[a-f0-9]{12}\.(?:js|css|png)$/.test(row.name)) {
+        try { response = await load('force-cache'); } catch {}
+      }
+      if (!response?.ok || response.redirected) response = await load('reload');
       if (!response.ok || response.redirected) throw Error('Offline resource unavailable');
       await cache.put(row.url, response);
     }));
@@ -35,7 +44,8 @@ function offlineWorker(config) {
       const predecessors=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==cacheName);
       const cache = await caches.open(cacheName);
       // Settle all writes before discarding an incomplete cache.
-      const results = await download(cache, resources);
+      const gearResults = gear ? await download(cache, [gear]) : [];
+      const results = gearResults.concat(await download(cache, resources.filter(row => row !== gear)));
       if (results.some(result => result.status === 'rejected') || !(await complete())) {
         await caches.delete(cacheName);
         throw Error('Offline preparation incomplete');
@@ -119,7 +129,7 @@ function offlineWorker(config) {
     // Cache only release assets: no APIs, uploads or unrelated pages.
     if (navigation) { event.respondWith(loadNavigation(event.request)); return; }
     const key = url.origin + url.pathname;
-    const immutable = url.pathname.startsWith(scope.pathname+'assets/') && /\.[a-f0-9]{12}\.(?:js|css)$/.test(url.pathname);
+    const immutable = url.pathname.startsWith(scope.pathname+'assets/') && /\.[a-f0-9]{12}\.(?:js|css|png)$/.test(url.pathname);
     if (!allowed.has(key) && !immutable) return;
     event.respondWith((async () => {
       const cache = await caches.open(cacheName);
@@ -173,23 +183,32 @@ function updatePage() {
     }.toString()+')();</script></html>';
 }
 
+const staticSecurityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin'
+};
+
 function addOfflineSupport(files) {
   const client = fs.readFileSync(path.join(__dirname, 'offline-client.js'));
   const clientName = 'assets/offline-client.' + hash(client).slice(0, 12) + '.js';
   files[clientName] = client;
+  const icons = [192, 512].map(size => {
+    const data = fs.readFileSync(path.join(__dirname, 'assets/offline-icon-' + size + '.png'));
+    const name = 'assets/offline-icon-' + size + '.' + hash(data).slice(0, 12) + '.png';
+    files[name] = data;
+    return {src: './' + name, sizes: size + 'x' + size, type: 'image/png'};
+  });
   files['app.webmanifest'] = Buffer.from(JSON.stringify({
     id: './', name: '老祖法宝模拟器', short_name: '法宝摆盘', lang: 'zh-CN',
     start_url: './', scope: './', display: 'standalone', background_color: '#fff7e8',
-    theme_color: '#604833', icons: [
-      {src: './assets/offline-icon-192.png', sizes: '192x192', type: 'image/png'},
-      {src: './assets/offline-icon-512.png', sizes: '512x512', type: 'image/png'}
-    ]
+    theme_color: '#604833', icons
   }, null, 2) + '\n');
-  for (const size of [192, 512]) files['assets/offline-icon-' + size + '.png'] =
-    fs.readFileSync(path.join(__dirname, 'assets/offline-icon-' + size + '.png'));
   let html = files['index.html'].toString();
   html = html.replace('</head>', '<link rel="manifest" href="./app.webmanifest">\n' +
-    '<link rel="apple-touch-icon" href="./assets/offline-icon-192.png">\n' +
+    '<meta name="description" content="《我要当老祖》法宝摆盘工具，支持截图识别、逐件觉醒、战力和自定义目标计算，以及离线使用。">\n' +
+    '<link rel="icon" type="image/png" href="' + icons[0].src + '">\n' +
+    '<link rel="apple-touch-icon" href="' + icons[0].src + '">\n' +
     '<meta name="theme-color" content="#604833">\n' +
     '<script defer src="./' + clientName + '"></script>\n' +
     '<style>#offline-status{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:14px;height:14px;margin:0 0 0 4px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:help}' +
@@ -212,8 +231,13 @@ function addOfflineSupport(files) {
   const version = hash(JSON.stringify(resources) + '\n' + offlineWorker.toString()).slice(0, 20);
   files['sw.js'] = Buffer.from('/* fabao offline release ' + version + ' */\n(' + offlineWorker.toString() + ')(' + JSON.stringify({version,pageVersion,resources,navigationTimeoutMs:4000}) + ');\n');
   files['update.html']=Buffer.from(updatePage());
-  files['_headers'] = Buffer.from('/sw.js\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n/app.webmanifest\n  Cache-Control: no-cache\n/manifest.json\n  Cache-Control: no-cache\n/update\n  Cache-Control: no-cache\n/update.html\n  Cache-Control: no-cache\n');
+  const immutableHeaders = names.filter(name => fingerprintedAsset.test(name))
+    .map(name => '/' + name + '\n  Cache-Control: public, max-age=31536000, immutable\n').join('');
+  const securityHeaders = '/*\n' + Object.entries(staticSecurityHeaders)
+    .map(([name,value]) => '  ' + name + ': ' + value + '\n').join('') +
+    '  Strict-Transport-Security: max-age=31536000\n';
+  files['_headers'] = Buffer.from(securityHeaders + '/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-cache\n/app.webmanifest\n  Cache-Control: no-cache\n/manifest.json\n  Cache-Control: no-cache\n/update\n  Cache-Control: no-cache\n/update.html\n  Cache-Control: no-cache\n' + immutableHeaders);
   return {version,pageVersion,serviceWorker:'./sw.js',manifest:'./app.webmanifest',resources:names.length,
     strategy:'manifest-validated navigation; immutable asset cache; offline fallback; nonblocking release activation'};
 }
-module.exports = {addOfflineSupport, offlineWorker};
+module.exports = {addOfflineSupport, offlineWorker, staticSecurityHeaders};

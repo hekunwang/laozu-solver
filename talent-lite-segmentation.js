@@ -20,6 +20,7 @@
 
   function resize(input, width, height) {
     const source = input.data, sw = input.width, sh = input.height;
+    if (width === sw && height === sh && (source instanceof Uint8ClampedArray || source instanceof Uint8Array)) return input;
     const output = new Uint8ClampedArray(width * height * 4);
     // Upscaling interpolated RGB would erode the tiny white cores before the
     // contrast mask. Preserve source pixels; later template resampling smooths
@@ -63,10 +64,18 @@
       white[p] = r >= 205 && g >= 205 && b >= 185 && Math.max(r, g, b) - Math.min(r, g, b) <= 65;
       muted[p] = r >= 105 && g >= 100 && b >= 95 && Math.max(r, g, b) <= 205 && Math.max(r, g, b) - Math.min(r, g, b) <= 45;
     }
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      let value = 255;
-      for (let xx = Math.max(0, x - 3); xx <= Math.min(width - 1, x + 3); xx++) value = Math.min(value, gray[y * width + xx]);
-      hmin[y * width + x] = value;
+    // Consecutive seven-pixel windows overlap. Re-scan only when their minimum exits.
+    for (let y = 0; y < height; y++) {
+      const row = y * width;
+      let minimum = -1;
+      for (let x = 0; x < width; x++) {
+        const left = Math.max(0, x - 3), right = Math.min(width - 1, x + 3);
+        if (minimum < left) {
+          minimum = right;
+          for (let i = left; i < right; i++) if (gray[row + i] < gray[row + minimum]) minimum = i;
+        } else if (gray[row + right] <= gray[row + minimum]) minimum = right;
+        hmin[row + x] = gray[row + minimum];
+      }
     }
     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
       const p = y * width + x;
@@ -159,9 +168,9 @@
     return { data, width: 123, height: 27 };
   }
 
-  function resizeMono(input, width, height) {
-    const output = new Float32Array(width * height), sw = input.width, sh = input.height, data = input.data;
-    const intermediate = new Float32Array(width * sh);
+  function resizeMono(input, width, height, usedWidth = width, usedHeight = height) {
+    const output = new Float32Array(usedWidth * usedHeight), sw = input.width, sh = input.height, data = input.data;
+
     const weights = (source, target) => Array.from({ length: target }, (_, i) => {
       const scale = source / target, center = (i + .5) * scale - .5, radius = Math.max(1, scale), entries = [];
       let total = 0;
@@ -171,22 +180,40 @@
       return entries.map(([j, value]) => [j, value / total]);
     });
     const wx = weights(sw, width), wy = weights(sh, height);
-    for (let y = 0; y < sh; y++) for (let x = 0; x < width; x++) {
-      let sum = 0; for (const [xx, weight] of wx[x]) sum += data[y * sw + xx] * weight;
-      intermediate[y * width + x] = sum;
+    // The anchor search only consumes a prefix of the reduced image. Keep the original
+    // coordinate transform and prefix sums, including every row above the search box.
+    const sourceRows = wy[usedHeight - 1].at(-1)[0] + 1;
+    const intermediate = new Float32Array(usedWidth * sourceRows);
+    for (let y = 0; y < sourceRows; y++) {
+      const row = y * sw, target = y * usedWidth;
+      for (let x = 0; x < usedWidth; x++) {
+        let sum = 0;
+        const terms = wx[x];
+        for (let i = 0; i < terms.length; i++) sum += data[row + terms[i][0]] * terms[i][1];
+        intermediate[target + x] = sum;
+      }
     }
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      let sum = 0; for (const [yy, weight] of wy[y]) sum += intermediate[yy * width + x] * weight;
-      output[y * width + x] = sum;
+    // Scan contiguous rows while preserving double-precision summation order.
+    const rowSums = new Float64Array(usedWidth);
+    for (let y = 0; y < usedHeight; y++) {
+      rowSums.fill(0);
+      for (const [sourceY, weight] of wy[y]) {
+        const row = sourceY * usedWidth;
+        for (let x = 0; x < usedWidth; x++) rowSums[x] += intermediate[row + x] * weight;
+      }
+      output.set(rowSums, y * usedWidth);
     }
-    return { data: output, width, height };
+    return { data: output, width: usedWidth, height: usedHeight };
   }
 
   const anchorSource = decodeTemplate();
   const anchorTemplates = [.9, 1, 1.1].map(factor => resizeMono(anchorSource, Math.round(123 * .5 * factor), Math.round(27 * .5 * factor)));
 
   function findAnchor(white, width, height) {
-    const small = resizeMono({ data: white, width, height }, 432, Math.floor(height / 2));
+    const reducedWidth = 432, reducedHeight = Math.floor(height / 2);
+    const x0 = Math.round(reducedWidth * .42), x1 = Math.round(reducedWidth * .97);
+    const y0 = Math.round(reducedHeight * .22), y1 = Math.round(reducedHeight * .55);
+    const small = resizeMono({ data: white, width, height }, reducedWidth, reducedHeight, x1, y1);
     const sw = small.width, sh = small.height, data = small.data, stride = sw + 1;
     const sums = new Float64Array(stride * (sh + 1)), squares = new Float64Array(sums.length);
     for (let y = 0; y < sh; y++) {
@@ -198,7 +225,6 @@
       }
     }
     const sumBox = (integral, x, y, w, h) => integral[(y + h) * stride + x + w] - integral[y * stride + x + w] - integral[(y + h) * stride + x] + integral[y * stride + x];
-    const x0 = Math.round(sw * .42), x1 = Math.round(sw * .97), y0 = Math.round(sh * .22), y1 = Math.round(sh * .55);
     let best = { score: -1, bbox: null };
     for (const template of anchorTemplates) {
       const tw = template.width, th = template.height, count = tw * th, offsets = [], values = [];

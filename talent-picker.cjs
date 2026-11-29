@@ -12,9 +12,20 @@ function talentPickerRuntime() {
   function talentQualityClass(row){
     return row&&[1,2,3,4,5].includes(row.quality)?'talent-quality talent-quality-'+row.quality:'';
   }
+  function talentOriginalDescription(row,acquired){
+    return acquired?(talentOriginalAcquiredDescriptions[row.id]??row.desc):row.desc;
+  }
+  function talentCleanName(text){return text.replace(/\u200b/g,'');}
+  function talentDeprecated(row){return row.name.endsWith('(废弃)');}
+  function talentNameNode(row,extra=''){
+    const name=talentCleanName(row.name),deprecated=talentDeprecated(row);
+    const classes=[extra,talentQualityClass(row),deprecated?'talent-name-deprecated':''].filter(Boolean).join(' ');
+    return r('span',{class:classes,children:deprecated
+      ?[name.slice(0,-4),r('small',{class:'talent-deprecated-suffix',children:'(废弃)'})]:name});
+  }
   function talentSearchText(row,acquired){
     const forms=acquired?(row.forms||[]):[row.form];
-    return [row.name,row.desc,row.id,talentQualityText(row),...forms.filter(Boolean).map(form=>na(form)+'形态')].join(' ').toLowerCase();
+    return [talentCleanName(row.name),talentOriginalDescription(row,acquired),row.id,talentQualityText(row),...forms.filter(Boolean).map(form=>na(form)+'形态')].join(' ').toLowerCase();
   }
   function talentCloseSlot(){
     if(talentSlotState.value.key!==null)talentSlotState.value={key:null,active:0};
@@ -38,7 +49,8 @@ function talentPickerRuntime() {
   function talentPicker({title,picks,search,open,target,rows,acquired,onPick}){
     const group=acquired?'acquired':'innate',byId=new Map(rows.map(row=>[row.id,row]));
     const rowKey=row=>acquired?acKey(row):row.id;
-    const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const terms=talentCleanName(search.value).trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const orderedRows=acquired?rows:rows.filter(row=>!talentDeprecated(row)).concat(rows.filter(talentDeprecated));
     const matches=row=>terms.every(term=>talentSearchText(row,acquired).includes(term));
     let visibleCount=picks.length;
     while(visibleCount>4&&!picks[visibleCount-1])visibleCount--;
@@ -48,7 +60,7 @@ function talentPickerRuntime() {
       const row=byId.get(id);return row?rowKey(row):id;
     }));
     const occupiedForTarget=occupiedExcept(targetIndex);
-    const results=rows.filter(row=>matches(row)&&!occupiedForTarget.has(rowKey(row)));
+    const results=orderedRows.filter(row=>matches(row)&&!occupiedForTarget.has(rowKey(row)));
     const searchId=group+'-talent-results',inputId=group+'-talent-search';
     const activeSearch=Math.min(Math.max(0,talentSearchActive.value[group]),Math.max(0,results.length-1));
     const showSearch=!!(open.value&&terms.length),canChoose=targetIndex>=0&&results.length>0;
@@ -61,8 +73,11 @@ function talentPickerRuntime() {
       onPick(targetIndex,row.id);search.value='';target.value=-1;open.value=false;
       setSearchActive(0);talentCloseSlot();talentFocus(inputId);
     };
-    const nameNode=(row,extra='')=>r('span',{class:(extra+' '+talentQualityClass(row)).trim(),children:row.name});
-    const qualityLabel=row=>row.name+'，'+talentQualityText(row)+(row.desc?'，'+row.desc:'');
+    const describe=row=>talentOriginalDescription(row,acquired);
+    const qualityLabel=row=>{
+      const description=describe(row);
+      return talentCleanName(row.name)+'，'+talentQualityText(row)+(description?'，'+description:'');
+    };
     const searchKeyDown=event=>{
       if(event.isComposing||event.keyCode===229)return;
       if(event.key==='Escape'){if(showSearch)event.preventDefault();open.value=false;return;}
@@ -99,7 +114,7 @@ function talentPickerRuntime() {
               const row=byId.get(id);
               return r('button',{type:'button',class:targetIndex===index?'talent-target active':'talent-target',
                 'aria-pressed':targetIndex===index,onClick:()=>{target.value=index;setSearchActive(0);talentFocus(inputId);},
-                children:[(index+1)+' · ',row?nameNode(row):'未设']},index);
+                children:[(index+1)+' · ',row?talentNameNode(row):'未设']},index);
             })
           ]}):r('div',{class:'talent-results-hint',children:'选择后填入天赋 '+(firstEmpty+1)}),
           targetIndex<0?r('div',{class:'talent-results-hint',children:'请选择一个天赋格'}):null,
@@ -109,12 +124,12 @@ function talentPickerRuntime() {
               id:searchId+'-'+row.id,class:'talent-result'+(index===activeSearch?' talent-option-active':''),
               'aria-selected':picks[targetIndex]===row.id,'aria-label':qualityLabel(row),
               onMouseDown:event=>event.preventDefault(),onClick:()=>chooseSearch(row),
-              children:[nameNode(row,'talent-result-name'),r('span',{class:'muted small',children:row.desc})]},row.id)):[]})
+              children:[talentNameNode(row,'talent-result-name'),r('span',{class:'muted small',children:describe(row)})]},row.id)):[]})
         ]}):null
       ]}),
       r('div',{class:'elder-rows',children:picks.slice(0,visibleCount).map((id,index)=>{
         const chosen=byId.get(id),occupied=occupiedExcept(index),surplus=index>=4;
-        const available=rows.filter(row=>(!surplus||row.id===id)&&(row.id===id||matches(row))&&(row.id===id||!occupied.has(rowKey(row))));
+        const available=orderedRows.filter(row=>(!surplus||row.id===id)&&(row.id===id||matches(row))&&(row.id===id||!occupied.has(rowKey(row))));
         const options=[null,...available],key=group+'-talent-'+index,listId=key+'-options';
         const expanded=talentSlotState.value.key===key;
         const activeIndex=Math.max(0,options.findIndex(row=>(row?.id||0)===talentSlotState.value.active));
@@ -151,7 +166,7 @@ function talentPickerRuntime() {
               'aria-haspopup':'listbox','aria-expanded':expanded,'aria-controls':listId,
               'aria-activedescendant':expanded?listId+'-'+activeId:undefined,
               onClick:()=>{if(expanded)talentCloseSlot();else openSlot();},onKeyDown:keyDown,
-              children:[chosen?nameNode(chosen,'talent-selected-name'):r('span',{class:'talent-selected-name',children:'未设'}),
+              children:[chosen?talentNameNode(chosen,'talent-selected-name'):r('span',{class:'talent-selected-name',children:'未设'}),
                 r('span',{class:'talent-select-arrow','aria-hidden':true,children:'▾'})]}),
             expanded?r('div',{class:'talent-slot-options',id:listId,role:'listbox','aria-label':title+' '+(index+1)+'可选天赋',
               children:options.map((row,optionIndex)=>{
@@ -160,10 +175,10 @@ function talentPickerRuntime() {
                   class:'talent-result talent-slot-option'+(optionIndex===activeIndex?' talent-option-active':''),
                   'aria-selected':value===id,'aria-label':row?qualityLabel(row):'未设',
                   onMouseDown:event=>event.preventDefault(),onClick:()=>chooseSlot(value),
-                  children:row?[nameNode(row,'talent-result-name'),r('span',{class:'muted small',children:row.desc})]:['未设']},value);
+                  children:row?[talentNameNode(row,'talent-result-name'),r('span',{class:'muted small',children:describe(row)})]:['未设']},value);
               })}):null
           ]}),
-          chosen?r('span',{class:'muted small talent-description',children:chosen.desc}):null
+          chosen?r('span',{class:'muted small talent-description',children:describe(chosen)}):null
         ]},index);
       })})
     ]});
@@ -175,11 +190,16 @@ function runtimeSource(){
   return text.slice(text.indexOf('{')+1,text.lastIndexOf('}'));
 }
 
-function patchTalentPicker({app,change}){
+function patchTalentPicker({app,change,acquiredTalents,rawAcquiredTalents}){
   if(app.includes('/* talent-picker-v1 */'))throw Error('Talent picker already patched');
   const start=app.indexOf('function talentSearchText('),end=app.indexOf('function kl(){',start);
   if(start<0||end<=start)throw Error('Talent picker requires the acquired-talents UI patch');
-  return change(app,app.slice(start,end),runtimeSource()+'\n');
+  const rawDescriptions=new Map(rawAcquiredTalents.map(row=>[row.iID,row.szDesc]));
+  const differences=acquiredTalents
+    .filter(row=>rawDescriptions.has(row.id)&&rawDescriptions.get(row.id)!==row.desc)
+    .map(row=>[row.id,rawDescriptions.get(row.id)]);
+  return change(app,app.slice(start,end),
+    'const talentOriginalAcquiredDescriptions='+JSON.stringify(Object.fromEntries(differences))+';\n'+runtimeSource()+'\n');
 }
 module.exports=patchTalentPicker;
 module.exports.runtimeSource=runtimeSource;

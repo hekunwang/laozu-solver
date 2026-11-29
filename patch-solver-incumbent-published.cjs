@@ -152,7 +152,16 @@ function awIncumbentKey(request){
 }
 function awPrepareIncumbentRequest(request,current,previous,previousMatches){
   const snapshot=JSON.parse(JSON.stringify(request)),key=awIncumbentKey(snapshot),incumbents=[];
-  if(current?.pieces)incumbents.push({pieces:current.pieces,recalculateAwakening:true});
+  if(current?.pieces){
+    const holdings=Object.fromEntries(snapshot.holdings.map(({equipId,count})=>[equipId,count]));
+    const match=awMatchLayoutCopies(current.pieces,holdings,snapshot.objective);
+    if(match.copies){
+      // Rebind only the request copy. Retain the historical level on each cell.
+      incumbents.push({pieces:current.pieces.map((piece,index)=>({
+        ...piece,copyIndex:match.copies[index],awakenLevel:awPieceLevel(piece,snapshot.objective)
+      }))});
+    }else incumbents.push({pieces:current.pieces,recalculateAwakening:true});
+  }
   if(awSessionIncumbent?.key===key)incumbents.push({pieces:awSessionIncumbent.pieces});
   if(previousMatches&&previous?.pieces)incumbents.push({pieces:previous.pieces});
   snapshot.incumbents=incumbents.map(packet=>({pieces:awValidIncumbent(z,snapshot,packet)})).filter(packet=>packet.pieces);

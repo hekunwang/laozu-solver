@@ -106,8 +106,15 @@ function laozuCoreSeed(solver,initialize){
         const occupied=cell<32?(lo&(1<<cell)):(hi&(1<<(cell-32))),target=cell<32?(targetLo&(1<<cell)):(targetHi&(1<<(cell-32)));
         if(occupied||!target)continue;
         const available=[],seen=new Set();
-        for(const [c,p]of byCell[cell])if(!used[c]&&fits(p,lo,hi)){
-          const key=solver.candidates[c].equipIndex+':'+p;if(seen.has(key))continue;seen.add(key);available.push([c,p]);
+        for(const pair of byCell[cell]){
+          const [c,p]=pair;
+          if(used[c]||!fits(p,lo,hi))continue;
+          const key=solver.candidates[c].equipIndex*table.count+p;
+          if(seen.has(key))continue;
+          seen.add(key);available.push(pair);
+          // The first cell with the fewest legal placements wins ties.
+          // Once this cell ties it, the remaining placements cannot change the choice.
+          if(options&&available.length>=options.length)break;
         }
         if(!available.length)return false;
         if(options===null||available.length<options.length)options=available;

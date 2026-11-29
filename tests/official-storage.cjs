@@ -162,4 +162,58 @@ check('actual frozen app has exactly the expected four persistent keys', () => {
   assert.doesNotThrow(() => new vm.Script(patch({app: actual})));
 });
 
+function openBuiltState(s) {
+  const app = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
+  const start = app.indexOf('var g0'), mount = app.lastIndexOf(',Ha=document.getElementById');
+  assert(start >= 0 && mount > start);
+  const window = {matchMedia: () => ({matches: false}), addEventListener() {}};
+  vm.runInNewContext(app.slice(start, mount) +
+    ';window.reset=lr;window.formatSavedAt=stateUiFormatSavedAt;', {
+    window, localStorage: s, console, atob, Uint8ClampedArray, navigator: {hardwareConcurrency: 4},
+    B: (object, key, value) => { object[key] = value; }, setTimeout: () => 0, clearTimeout() {}
+  });
+  return window;
+}
+check('reset removes only the active state after migration and stays empty after reload', () => {
+  const original = entries(P), s = store(original);
+  assert(migrate(s).complete);
+  const window = openBuiltState(s);
+  const retained = [M, T + 'plans', T + 'layouts', T + 'import-decisions'].map(key => [key, s.map.get(key)]);
+  s.calls.length = 0;
+  window.reset();
+  assert.deepEqual(s.calls.filter(([operation]) => operation !== 'get'), [
+    ['set', T + 'state:recovery-original'], ['remove', T + 'state']
+  ]);
+  assert.equal(s.map.get(T + 'state:recovery-original'), s.map.get(P + 'state'));
+  assert(!s.map.has(T + 'state'));
+  preserved(s, [...original, ...retained]);
+  assert(migrate(s).skipped);
+  assert.equal(Object.keys(openBuiltState(s).laozuLocal.serialize().holdings).length, 0);
+});
+check('reset during incomplete migration leaves a single explicit empty state', () => {
+  const original = entries(P), s = store(original);
+  const window = openBuiltState(s);
+  s.calls.length = 0;
+  window.reset();
+  assert.deepEqual(s.calls.filter(([operation]) => operation !== 'get'), [['set', T + 'state']]);
+  assert(migrate(s).complete);
+  assert.deepEqual(JSON.parse(s.map.get(T + 'state')).holdings, {});
+  preserved(s, original);
+});
+check('old UTC minute stamps and new ISO timestamps show the same local time', () => {
+  const window = openBuiltState(store());
+  const previous = process.env.TZ;
+  try {
+    process.env.TZ = 'Asia/Shanghai';
+    assert.equal(window.formatSavedAt('2026-11-29 18:05'), '2026-11-30 02:05');
+    assert.equal(window.formatSavedAt('2026-11-29T18:05:00.000Z'), '2026-11-30 02:05');
+    assert.equal(window.formatSavedAt('历史时间'), '历史时间');
+    window.laozuLocal.savePlan('时间测试');
+    assert.match(window.laozuLocal.plans.value[0].savedAt, /T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+  } finally {
+    if(previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
+});
+
 console.log(json({passed: true, checks: checks.length, names: checks}, null, 2));

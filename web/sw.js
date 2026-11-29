@@ -1,4 +1,4 @@
-/* fabao offline release 2739528852fdfe582b44 */
+/* fabao offline release 8279ed2d0d8de75a3dfb */
 (function offlineWorker(config) {
   'use strict';
   const base = self.registration.scope;
@@ -11,6 +11,7 @@
     // directly, retaining the fixed cache key and HTML integrity digest.
     fetchUrl: row.name === 'index.html' ? base : new URL(row.name, base).href}));
   const allowed = new Set(resources.map(row => row.url));
+  const gear = resources.find(row => /^assets\/recognition-worker\.[a-f0-9]{12}\.js$/.test(row.name));
   const clientPages = new Map();
   async function complete() {
     if (!(await caches.has(cacheName))) return false;
@@ -19,9 +20,16 @@
   }
   async function download(cache, rows) {
     return Promise.allSettled(rows.map(async row => {
-      const response = await fetch(new Request(row.fetchUrl, {
-        cache: 'reload', credentials: 'same-origin', integrity: row.integrity
+      const load = mode => fetch(new Request(row.fetchUrl, {
+        cache: mode, credentials: 'same-origin', integrity: row.integrity
       }));
+      // A fingerprinted asset may already be in the HTTP
+      // cache from this navigation. Fetch still verifies its full SRI digest.
+      let response;
+      if (/^assets\/[^/]+\.[a-f0-9]{12}\.(?:js|css|png)$/.test(row.name)) {
+        try { response = await load('force-cache'); } catch {}
+      }
+      if (!response?.ok || response.redirected) response = await load('reload');
       if (!response.ok || response.redirected) throw Error('Offline resource unavailable');
       await cache.put(row.url, response);
     }));
@@ -31,7 +39,8 @@
       const predecessors=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==cacheName);
       const cache = await caches.open(cacheName);
       // Settle all writes before discarding an incomplete cache.
-      const results = await download(cache, resources);
+      const gearResults = gear ? await download(cache, [gear]) : [];
+      const results = gearResults.concat(await download(cache, resources.filter(row => row !== gear)));
       if (results.some(result => result.status === 'rejected') || !(await complete())) {
         await caches.delete(cacheName);
         throw Error('Offline preparation incomplete');
@@ -115,7 +124,7 @@
     // Cache only release assets: no APIs, uploads or unrelated pages.
     if (navigation) { event.respondWith(loadNavigation(event.request)); return; }
     const key = url.origin + url.pathname;
-    const immutable = url.pathname.startsWith(scope.pathname+'assets/') && /\.[a-f0-9]{12}\.(?:js|css)$/.test(url.pathname);
+    const immutable = url.pathname.startsWith(scope.pathname+'assets/') && /\.[a-f0-9]{12}\.(?:js|css|png)$/.test(url.pathname);
     if (!allowed.has(key) && !immutable) return;
     event.respondWith((async () => {
       const cache = await caches.open(cacheName);
@@ -129,4 +138,4 @@
       return fetch(event.request);
     })());
   });
-})({"version":"2739528852fdfe582b44","pageVersion":"1f8ffa997de81969ec49","resources":[{"name":"index.html","integrity":"sha256-G0rAl0Ew75u+pVEXaaFnicjPb1kWBxTTZ4TERVq5B9g="},{"name":"assets/app.0718971e04e4.js","integrity":"sha256-BxiXHgTkWQ0wfgjd0SfYL5+qBt72umHneA8wdSVcehM="},{"name":"assets/app.88f342cd19b7.css","integrity":"sha256-iPNCzRm3UF7KUZ7rQ1FoairBMl9/Dskvdbr5tp5KMA8="},{"name":"assets/recognition-worker.f75365824ad0.js","integrity":"sha256-91NlgkrQNw+IOxFVQ9cWamkdPCatFfTSZEbyAoSkSsE="},{"name":"assets/talent-worker.eed6e0a207a6.js","integrity":"sha256-7tbgogemjMOvR69uKfImi4kI7092+DmKrYqEYH2oIOg="},{"name":"assets/offline-client.acaa86f23880.js","integrity":"sha256-rKqG8jiAcUC0TnJ4XPmEDlduM1RNRIKZHGzpDOk1rgc="},{"name":"assets/offline-icon-192.png","integrity":"sha256-K99Y6PE2pUm/5fj4Q1hYHVRYz+OXGMOZj/xu7GEY0f0="},{"name":"assets/offline-icon-512.png","integrity":"sha256-Dous3FuTbG3+bb7LVH+zcKAUEIXftmjvT0Rtx59DmZY="},{"name":"app.webmanifest","integrity":"sha256-YKziquBnRkFFendyOtNN8CSV+YozUoTEi4GeS+1JnnA="}],"navigationTimeoutMs":4000});
+})({"version":"8279ed2d0d8de75a3dfb","pageVersion":"a23b5ad2f31a4a6dac73","resources":[{"name":"index.html","integrity":"sha256-VRThhGtnUoOuDSY7jMJbxWNKOr6jse2yGdm4JlOYjD8="},{"name":"assets/app.7c7d809c5417.js","integrity":"sha256-fH2AnFQXESJC5vi6dwsIOIcgne/fr1dPpeEAfpi3zns="},{"name":"assets/app.c3d2f8a64728.css","integrity":"sha256-w9L4pkcojx3naN6m9Fg0MieOyK34drowFP7w1VX5G8c="},{"name":"assets/recognition-worker.f28c58e65aaa.js","integrity":"sha256-8oxY5lqq46peTXH0gDnQMVPDY9v1GehF1TGJWlVsZVc="},{"name":"assets/talent-worker.b707d0f7391e.js","integrity":"sha256-twfQ9zke0NaE9Rbwy9h+3RQ7oA+QTEXu6OJ5VydgYAQ="},{"name":"assets/board-photo.9f7204d0eade.js","integrity":"sha256-n3IE0OrecAfZIoUNj9wxfXiBNZE3DAHhwKHXZ2Hr+4I="},{"name":"assets/offline-client.4ffcebd0df21.js","integrity":"sha256-T/zr0N8hllYhkoOMntLG91TUdfsfBl3D+K6dwr+nZGI="},{"name":"assets/offline-icon-192.fe8f2ce50a08.png","integrity":"sha256-/o8s5QoIy8TyhblNMhx6qq36O2DY5zAmd/NMYybMjaU="},{"name":"assets/offline-icon-512.d7cef0341bf0.png","integrity":"sha256-187wNBvwKsgxRpS17TIQejT8BoesoF0yI3+kFHMHIcQ="},{"name":"app.webmanifest","integrity":"sha256-rY/eEdAqs0BLSRvuLpt1RpuaCC2zwpN/957YmUeD03c="}],"navigationTimeoutMs":4000});

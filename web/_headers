@@ -1,6 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
 /app.webmanifest
   Cache-Control: no-cache
 /manifest.json
@@ -9,3 +17,21 @@
   Cache-Control: no-cache
 /update.html
   Cache-Control: no-cache
+/assets/app.7c7d809c5417.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/app.c3d2f8a64728.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/recognition-worker.f28c58e65aaa.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/talent-worker.b707d0f7391e.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/board-photo.9f7204d0eade.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/offline-client.4ffcebd0df21.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/offline-icon-192.fe8f2ce50a08.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/offline-icon-512.d7cef0341bf0.png
+  Cache-Control: public, max-age=31536000, immutable
+/board-photo/f5c1a9ef244280c5/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -19,10 +19,10 @@ function awColorFamily(rgb){
 function awComponents(width,height,predicate,gap=1){
   const seen=new Uint8Array(width*height),out=[];
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-    const first=y*width+x;if(seen[first]||!predicate(x,y))continue;
-    const todo=[first],points=[];seen[first]=1;let x0=x,x1=x,y0=y,y1=y;
+    const first=y*width+x;if(seen[first])continue;seen[first]=1;if(!predicate(x,y))continue;
+    const todo=[first],points=[];let x0=x,x1=x,y0=y,y1=y;
     while(todo.length){const p=todo.pop(),px=p%width,py=Math.floor(p/width);points.push([px,py]);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);
-      for(let dy=-gap;dy<=gap;dy++)for(let dx=-gap;dx<=gap;dx++){const nx=px+dx,ny=py+dy,i=ny*width+nx;if(nx<0||ny<0||nx>=width||ny>=height||seen[i]||!predicate(nx,ny))continue;seen[i]=1;todo.push(i);}
+      for(let dy=-gap;dy<=gap;dy++)for(let dx=-gap;dx<=gap;dx++){const nx=px+dx,ny=py+dy,i=ny*width+nx;if(nx<0||ny<0||nx>=width||ny>=height||seen[i])continue;seen[i]=1;if(predicate(nx,ny))todo.push(i);}
     }
     out.push({x:x0,y:y0,width:x1-x0+1,height:y1-y0+1,points});
   }
@@ -195,13 +195,24 @@ function awRecognizeBitmap(bitmap,grid,piece){
   // Orange/red equipment backgrounds share the new flame hues. A real new
   // badge is enclosed inside the search box; an edge-connected background
   // component is not flame evidence and must not turn unawakened into unknown.
-  const flameColors=(gap=1,bright=false)=>(bright?[4,5]:[1,2,3,4,5]).flatMap(family=>awComponents(width,height,(cx,cy)=>{
-    const pixel=rgb(cx,cy);
-    if(awColorFamily(pixel)!==family)return false;
-    if(!bright)return true;
-    const max=Math.max(...pixel),min=Math.min(...pixel);
-    return max>=200&&(max-min)/max>=.45;
-  },gap)
+  // Every color pass reads the same immutable crop. Compute hue once per
+  // pixel and remember the bright orange/red subset for the recovery passes.
+  const families=new Uint8Array(width*height),brightFamilies=new Uint8Array(width*height);
+  let newBadgeCorePixels=0,newBadgeZeroRiskPixels=0;
+  for(let py=0;py<height;py++)for(let px=0;px<width;px++){
+    const index=py*width+px,pixel=rgb(px,py),family=awColorFamily(pixel);
+    families[index]=family;
+    if(family<4)continue;
+    const max=Math.max(...pixel),min=Math.min(...pixel),saturation=(max-min)/max;
+    if(max>=200&&saturation>=.45)brightFamilies[index]=family;
+    if(x+px<left+.68*pw||x+px>=left+pw||y+py<top+.30*ph||y+py>top+.65*ph)continue;
+    if(max>=215&&saturation>=.55){
+      newBadgeZeroRiskPixels++;
+      if(x+px>=left+.75*pw)newBadgeCorePixels++;
+    }
+  }
+  const flameColors=(gap=1,bright=false)=>(bright?[4,5]:[1,2,3,4,5]).flatMap(family=>
+    awComponents(width,height,(cx,cy)=>(bright?brightFamilies:families)[cy*width+cx]===family,gap)
     .filter(c=>family<4||(c.points.length>=8&&c.width>=pw*.11&&c.height>=ph*.19&&c.x>0&&c.y>0&&c.x+c.width<width&&c.y+c.height<height)));
   const colored=flameColors();
   // Equipment artwork can enter the broad search box at its top/left edge.
@@ -212,15 +223,6 @@ function awRecognizeBitmap(bitmap,grid,piece){
   // Keep their bright, saturated core as negative evidence for level zero,
   // independently of the enclosed components used to read a digit. This
   // guard never assigns 4/5 from color alone.
-  let newBadgeCorePixels=0,newBadgeZeroRiskPixels=0;
-  for(let py=0;py<height;py++)for(let px=0;px<width;px++){
-    if(x+px<left+.68*pw||x+px>=left+pw||y+py<top+.30*ph||y+py>top+.65*ph)continue;
-    const pixel=rgb(px,py),max=Math.max(...pixel),min=Math.min(...pixel);
-    if(awColorFamily(pixel)>=4&&max>=215&&(max-min)/max>=.55){
-      newBadgeZeroRiskPixels++;
-      if(x+px>=left+.75*pw)newBadgeCorePixels++;
-    }
-  }
   const hasNewBadgeCore=newBadgeCorePixels>=Math.max(3,pw*ph*.001);
   // A slightly shifted grid can move the flame left of the reading core.
   // This wider guard only prevents a false zero; it cannot enable 4/5 recovery.
@@ -257,7 +259,7 @@ function awRecognizeBitmap(bitmap,grid,piece){
     const cx=(x+color.x+color.width/2-left)/pw,cy=(y+color.y+color.height/2-top)/ph;
     if(color.points.length<Math.max(8,pw*ph*.005)||color.width<pw*.11||color.width>pw*.48||color.height<ph*.19||color.height>ph*.63||cx<.68||cx>1.03||cy<.28||cy>.65)continue;
     hasFlameShape=true;
-    const familyCounts=[0,0,0,0,0,0];for(const [px,py]of color.points)familyCounts[awColorFamily(rgb(px,py))]++;
+    const familyCounts=[0,0,0,0,0,0];for(const [px,py]of color.points)familyCounts[families[py*width+px]]++;
     const family=familyCounts.indexOf(Math.max(...familyCounts));
     const glyphBottom=pass.extendBottom?Math.min(color.y+color.height+Math.ceil(ph*(pass.lowerExtension||.10)),top+.70*ph-y):color.y+color.height;
     const glyphs=awComponents(width,height,(px,py)=>{

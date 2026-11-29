@@ -238,14 +238,42 @@ function stateUiNormalize(input, allowLegacyOverflow=false, weightIssues) {
     zeroWeightPolicy:choice('zeroWeightPolicy','legacy-minimum',['zero','legacy-minimum'])};
 }
 function stateUiConfigurationKey() { return Ea.value; }
+function stateUiFormatSavedAt(value) {
+  if (!value) return '';
+  // Builds before ISO storage wrote UTC to minute precision without a suffix.
+  const legacy = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(value);
+  const date = new Date(legacy ? value.replace(' ', 'T') + ':00Z' : value);
+  if (!Number.isFinite(date.getTime())) return value;
+  const pad = part => String(part).padStart(2, '0');
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+    ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+}
+function stateUiOpenModal(dialog) {
+  if (!dialog || dialog.open) return;
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else {
+    dialog.setAttribute('open', '');
+    dialog.querySelector('button')?.focus();
+  }
+}
+function stateUiCloseModal(id) {
+  if (typeof document !== 'undefined') document.getElementById(id)?.close?.();
+}
+function stateUiModalProps(id, close) {
+  const cancel = event => { event.preventDefault(); close(); };
+  return {id, class:'import-backdrop', role:'dialog', 'aria-modal':'true', 'aria-labelledby':id+'-title',
+    ref:stateUiOpenModal, onCancel:cancel,
+    onKeyDown:event=>{if(event.key==='Escape'&&typeof event.currentTarget.showModal!=='function')cancel(event);},
+    onClick:event=>{if(event.target===event.currentTarget)close();}};
+}
 function stateUiCancelSolve(reason='已取消本次计算，未采用结果', clearResult=false) {
   if(!stateUiReady)return;
   stateUiGeneration++;
   const handle=r1;r1=null;stateUiRun=null;
   if(handle){try{if(typeof handle.cancel==='function')handle.cancel();else handle.stop();}catch{}}
   be.value=false;Ce.value=null;B1.value=null;s1.value=null;g1.value=null;
-  if(clearResult){pe.value=null;t1.value=null;I0.value=[];Bt.value={};ye.value=[];e0.value=false;}
-  else {if(pe.value)e0.value=Na!==stateUiConfigurationKey();if(handle)ye.value=[...ye.value,reason];}
+  if(clearResult){pe.value=null;t1.value=null;I0.value=[];Bt.value={};ye.value=[];}
+  else if(handle)ye.value=[...ye.value,reason];
 }
 // Web Storage setItem is atomic per key. Verify a byte-for-byte recovery copy
 // before replacing the source and never reuse a key holding a different copy.
@@ -265,7 +293,10 @@ function stateUiWriteCurrent(remove=false) {
   if(stateUiRestoreBlocked)return false;
   try{
     if(stateUiStoredOriginal!==null)stateUiBackupStored(A1,stateUiStoredOriginal);
-    if(remove)localStorage.removeItem(A1);else localStorage.setItem(A1,JSON.stringify(fa()));
+    // An interrupted first migration can still copy a legacy state on reload.
+    // Preserve an explicit reset there until the one-time marker is written.
+    const migrationPending=remove&&A1.split(':')[1]==='official'&&localStorage.getItem(A1.replace(/state$/,'migration'))===null;
+    if(remove&&!migrationPending)localStorage.removeItem(A1);else localStorage.setItem(A1,JSON.stringify(fa()));
     stateUiStoredOriginal=null;Ve.value=true;stateUiSaveError.value='';return true;
   }catch(error){
     Ve.value=false;stateUiSaveError.value='当前更改尚未保存：'+(error?.message||error?.name||'存储写入失败')+'。旧存档保留，可重试或导出当前配置。';return false;
@@ -310,7 +341,6 @@ function stateUiSave() {
   if(stateUiReady){
     const key=stateUiConfigurationKey();
     if(stateUiRun&&stateUiRun.key!==key)stateUiCancelSolve('配置已更改，本次计算已取消；请重新开始');
-    if(pe.value)e0.value=Na!==key;
   }
   return stateUiWriteCurrent();
 }
@@ -321,7 +351,6 @@ function stateUiLoad(input,strict=false) {
   stateUiProductBaseCritMultiplier.value=normalized.productBaseCritMultiplier;
   stateUiWeightNotice.value=issues.join('；');
   if(stateUiReady&&stateUiStoredOriginal!==null)stateUiRestoreBlocked=false;
-  if(stateUiReady&&pe.value)e0.value=Na!==stateUiConfigurationKey();
   return stateUiClone(normalized);
 }
 function stateUiImport(input) { const state=stateUiLoad(input,true);return {state,saved:stateUiSave()}; }
@@ -375,7 +404,7 @@ function stateUiStartSolve() {
     // A previous screenshot is a comparison baseline and may legitimately be
     // stale after inventory edits. It is independently checked as an incumbent.
     stateUiNormalize({...fa(),currentLayout:null});
-    request=stateUiFreeze(stateUiClone(awPrepareIncumbentRequest({holdings:Te.value,board:c0.value,objective:We.value,budgetMs:He.value,seed:Xe.value},Ae.value,pe.value,Na===Ea.value)));
+    request=stateUiFreeze(stateUiClone(awPrepareIncumbentRequest({holdings:Te.value,board:c0.value,objective:We.value,budgetMs:He.value,seed:Xe.value},Ae.value,pe.value,Na.value===Ea.value)));
   }catch(error){ye.value=[...ye.value,'无法开始计算：'+error.message];return;}
   const generation=++stateUiGeneration,key=stateUiConfigurationKey();
   stateUiRun={generation,key,request};be.value=true;Ce.value=null;B1.value=null;g1.value=null;s1.value=null;I0.value=[];Be.value='layout';
@@ -410,9 +439,8 @@ function stateUiStartSolve() {
       const detail=Q1(z,result.pieces,request.objective),actual=request.objective.kind==='power'?detail.powerTotal:detail.weightedTotal;
       if(Math.abs(actual-result.score)>1e-6*Math.max(1,Math.abs(actual)))throw Error('结果分数与请求快照复算不一致');
       const completed={...result,score:actual,objectiveSnapshot:request.objective,requestSnapshot:request};
-      awRememberIncumbent(request,completed);pe.value=completed;t1.value=detail;B1.value=null;I0.value=[];
+      awRememberIncumbent(request,completed);Na.value=key;pe.value=completed;t1.value=detail;B1.value=null;I0.value=[];
       const counts={};for(const piece of completed.pieces)counts[piece.equipId]=(counts[piece.equipId]||0)+1;Bt.value=counts;
-      Na=key;e0.value=key!==stateUiConfigurationKey();
       const completion=completed.warning?'计算结束，保留有效结果':completed.stopped?'已手动中断，返回当前最优':'已达耗时上限，自动停止';
       ye.value=[...ye.value,completion,...(completed.warning?[completed.warning]:[]),'最终解：总分 '+Re(actual)+'，共 '+completed.pieces.length+' 件，占格 '+completed.filledCells+'/'+completed.usableCells+'，累计迭代 '+completed.iterations.toLocaleString('zh-CN')+' 次'];
       be.value=false;awShowCompletedLayout(completed);
@@ -422,7 +450,7 @@ function stateUiStartSolve() {
 
 module.exports=function patchStateUiSafety({app,change}) {
   if(app.includes('/* state-ui-safety-v1 */'))return app;
-  const functions=[stateUiClone,stateUiFreeze,stateUiKeyboardScrollDelta,stateUiScrollFocusedIntoViewport,stateUiInstallKeyboardViewport,stateUiLayoutErrors,stateUiLegacyWeightTag,stateUiReadWeights,stateUiNormalize,stateUiConfigurationKey,stateUiCancelSolve,stateUiBackupStored,stateUiWriteCurrent,stateUiRestoreCurrent,stateUiWritePlans,stateUiSave,stateUiLoad,stateUiImport,stateUiSourceRows,stateUiSourceText,stateUiCompactBuffRows,stateUiModelControls,stateUiPersistencePanel,stateUiResultNotice,stateUiBoardOptions,stateUiStartSolve];
+  const functions=[stateUiClone,stateUiFreeze,stateUiKeyboardScrollDelta,stateUiScrollFocusedIntoViewport,stateUiInstallKeyboardViewport,stateUiLayoutErrors,stateUiLegacyWeightTag,stateUiReadWeights,stateUiNormalize,stateUiConfigurationKey,stateUiFormatSavedAt,stateUiOpenModal,stateUiCloseModal,stateUiModalProps,stateUiCancelSolve,stateUiBackupStored,stateUiWriteCurrent,stateUiRestoreCurrent,stateUiWritePlans,stateUiSave,stateUiLoad,stateUiImport,stateUiSourceRows,stateUiSourceText,stateUiCompactBuffRows,stateUiModelControls,stateUiPersistencePanel,stateUiResultNotice,stateUiBoardOptions,stateUiStartSolve];
   const runtime='/* state-ui-safety-v1 */\nlet stateUiReady=false,stateUiGeneration=0,stateUiRun=null,stateUiStoredOriginal=null,stateUiRestoreBlocked=false;\nconst stateUiWeightLimit=9999,stateUiZeroWeightPolicy=C("zero"),stateUiProductBaseCritMultiplier=C(2),stateUiSaveError=C(""),stateUiWeightNotice=C("");\n'+functions.map(fn=>fn.toString()).join('\n')+'\n';
   app=change(app,'const z=',runtime+'const z=');
   app=change(app,'awaken:Aw.value,acquiredTalentPicks:Ac.value,talentPicks:De.value','awaken:Aw.value,acquiredTalentPicks:Ac.value,talentPicks:De.value,zeroWeightPolicy:stateUiZeroWeightPolicy.value,productBaseCritMultiplier:stateUiProductBaseCritMultiplier.value');
@@ -437,15 +465,31 @@ module.exports=function patchStateUiSafety({app,change}) {
   range('ya=t=>{f1.value=t;',',mr=',()=> 'ya=stateUiWritePlans');
   app=change(app,'lr=()=>{ae.value={}','lr=()=>{stateUiCancelSolve("已清空全部输入",true);stateUiZeroWeightPolicy.value="zero";stateUiProductBaseCritMultiplier.value=2;ae.value={}');
   app=change(app,'try{localStorage.removeItem(A1)}catch{}},E0=', 'stateUiWeightNotice.value="";stateUiWriteCurrent(true)},E0=');
+  app=change(app,'&&(lr(),pe.value=null,t1.value=null,B1.value=null,ye.value=[],K())','&&lr()');
+  app=change(app,'new Date().toISOString().slice(0,16).replace("T"," ")','new Date().toISOString()',3);
+  app=change(app,'_.savedAt,"）"','stateUiFormatSavedAt(_.savedAt),"）"');
+  app=change(app,'s.savedAt,"）"','stateUiFormatSavedAt(s.savedAt),"）"');
+  app=change(app,'const t=()=>{lt.value=!1};return r("div",{class:"import-backdrop",onClick:e=>e.target===e.currentTarget&&t(),children:r("div",{class:"changelog-dialog panel",children:[r("h2",{children:["更新日志"',
+    'const t=()=>{stateUiCloseModal("changelog-modal");lt.value=!1};return r("dialog",{...stateUiModalProps("changelog-modal",t),children:r("div",{class:"changelog-dialog panel",children:[r("h2",{children:[r("span",{id:"changelog-modal-title",children:"更新日志"})');
+  app=change(app,'Z1=()=>{L1.value=!1,Ta()}','Z1=()=>{stateUiCloseModal("screenshot-import-modal");L1.value=!1;Ta()}');
+  app=change(app,'return r("div",{class:"import-backdrop",onClick:s=>s.target===s.currentTarget&&Z1(),children:r("div",{class:"import-dialog panel",children:[r("h2",{children:["从截图导入"',
+    'return r("dialog",{...stateUiModalProps("screenshot-import-modal",Z1),children:r("div",{class:"import-dialog panel",children:[r("h2",{children:[r("span",{id:"screenshot-import-modal-title",children:"从截图导入"})');
   app=change(app,'E0=(t,e)=>{const s={...ae.value};','E0=(t,e)=>{if(!xt.has(t)||!Number.isFinite(e))return;e=Math.max(0,Math.min(99,Math.floor(e)));const s={...ae.value};');
   app=change(app,'or=(t,e)=>{if(t===e)return;','or=(t,e)=>{if(t===e||!xt.has(t)||!xt.has(e))return;if((ae.value[t]||0)+(ae.value[e]||0)>99){alert("合并后的持有数量超过 99，请先调整数量。");return;}');
   app=change(app,'vr=t=>{const e=f1.value.find(s=>s.name===t);e&&(Ia(e.state),K())}', 'vr=t=>{const e=f1.value.find(s=>s.name===t);if(e)try{Ia(e.state);K();}catch(error){alert("方案未载入："+error.message);}}');
   app=change(app,'const usedCopies=new Set;for(const piece of t)', 'a.push(...stateUiLayoutErrors(t,e,s));const usedCopies=new Set;for(const piece of t)');
   range('Ts=()=>{',';\nfunction awShowCompletedLayout',()=> 'Ts=()=>stateUiStartSolve()');
+  app=change(app,'e0=C(!1);','e0=te(()=>!!pe.value&&Ea.value!==Na.value);');
+  app=change(app,'let Na="";','const Na=C("");');
+  app=change(app,'function Pl(){pe.value&&Ea.value!==Na&&!be.value&&(e0.value||(e0.value=!0));','function Pl(){');
   app=change(app,'id:"board",children:[r("h2"','id:"board",children:[r(stateUiResultNotice,{}),r("h2"');
   app=change(app,'!Ve.value&&r("p",{class:"warn small",children:"当前浏览器不允许本地存储，本次配置不会被保存。"})','r(stateUiPersistencePanel,{})');
-  app=change(app,'const _=Q1(z,t.pieces,We.value),p=ie.value,g=$0.value', 'const _=Q1(z,t.pieces,stateUiBoardOptions(t)),p=stateUiBoardOptions(t).kind,g=(e0.value?"当前输入与计算快照不同":null)||$0.value');
-  app=change(app,'k=w?Q1(z,w,We.value):null','k=w?Q1(z,w,stateUiBoardOptions(t)):null');
+  app=change(app,'const _=Q1(z,t.pieces,We.value),p=ie.value,g=$0.value,w=g?null:ns.value',
+    'const options=stateUiBoardOptions(t),_=Q1(z,t.pieces,options),p=options.kind,g=e0.value||!ns.value?.length?null:$0.value||awLayoutStockMismatch(ns.value,options)||awLayoutStockMismatch(t.pieces,options),w=e0.value||g?null:ns.value');
+  app=change(app,'k=w?Q1(z,w,We.value):null','k=w?Q1(z,w,options):null');
+  app=change(app,'之前摆盘与背包配置不符（','暂时无法与「之前摆盘」比较（');
+  app=change(app,'），已暂停对照。改回背包配置或重新截图导入即可恢复； 已保存的摆盘不会被删除。',
+    '）。可核对当前配置，或重新导入之前摆盘。');
   app=change(app,'filledCells:t.filledCells}},Ha=', 'filledCells:t.filledCells,objectiveSnapshot:t.objectiveSnapshot}},Ha=');
   app=change(app,'ie.value==="power"?i.powerScore:i.weightedScore','(t.objectiveSnapshot?.kind??ie.value)==="power"?i.powerScore:i.weightedScore');
   app=change(app,'E=s.elderStars?.[b.equipId];for(const row of acRows','E=s.elderStars?.[b.equipId];S.push(...stateUiSourceRows(I,b,s,E,i));for(const row of acRows');

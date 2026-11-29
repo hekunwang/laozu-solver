@@ -46,23 +46,44 @@ function seamCandidates(bitmap){
     v[(y+1)*w+x]=v[y*w+x]+(x>=2&&x<w-2?max(0,min(l[y*w+x-2],l[y*w+x+2])-mid):0);
     b[y*(w+1)+x+1]=b[y*(w+1)+x]+(y>=2&&y<h-2?max(0,min(l[(y-2)*w+x],l[(y+2)*w+x])-mid):0);
   }
-  const top=[];
-  for(let p=w/7.6*.82;p<=w/7.6*1.12;p+=.25){
-    const dx=round(7*p),dy=round(6*p);
-    for(let y=2;y+dy<h-2;y++)for(let x=2;x+dx<w-2;x++){
-      let score=0;
-      for(let c=0;c<=7;c++){
-        const xx=round(x+c*p);
-        let z=0;for(let d=-1;d<=1;d++)z=max(z,(v[(y+dy)*w+xx+d]-v[y*w+xx+d])/dy);
-        score+=min(z,20);
+  const top=[], vertical=new Float64Array(w),firstPitch=w/7.6*.82,lastPitch=w/7.6*1.12;
+  const maxColumns=w-round(7*firstPitch)-4;
+  const windowRows=min(Math.max(0,h-4),round(6*lastPitch)+1);
+  const horizontal=new Float64Array(windowRows*maxColumns);
+  for(let p=firstPitch;p<=lastPitch;p+=.25){
+    const dx=round(7*p),dy=round(6*p),columns=w-dx-4,rows=h-dy-4;
+    if(columns<=0||rows<=0)continue;
+    const columnOffsets=Array.from({length:8},(_,i)=>round(i*p));
+    const rowOffsets=Array.from({length:7},(_,i)=>round(i*p));
+    const horizontalStarts=new Int32Array(rowOffsets.length);
+    let nextHorizontalRow=2;
+    for(let y=2;y<2+rows;y++){
+      // Each horizontal score is reused until its row leaves the board window.
+      for(;nextHorizontalRow<=y+dy;nextHorizontalRow++){
+        const center=nextHorizontalRow*(w+1)+2,above=center-w-1,below=center+w+1;
+        const rowStart=(nextHorizontalRow%windowRows)*columns;
+        for(let x=0;x<columns;x++){
+          const strongest=max(0,b[above+x+dx]-b[above+x],b[center+x+dx]-b[center+x],b[below+x+dx]-b[below+x]);
+          horizontal[rowStart+x]=min(strongest/dx,20);
+        }
       }
-      for(let r=0;r<=6;r++){
-        const yy=round(y+r*p);
-        let z=0;for(let d=-1;d<=1;d++)z=max(z,(b[(yy+d)*(w+1)+x+dx]-b[(yy+d)*(w+1)+x])/dx);
-        score+=min(z,20);
+      for(let r=0;r<rowOffsets.length;r++)horizontalStarts[r]=((y+rowOffsets[r])%windowRows)*columns;
+      const start=y*w,end=(y+dy)*w;
+      let before=v[end+1]-v[start+1],current=v[end+2]-v[start+2];
+      for(let x=2;x<w-2;x++){
+        const after=v[end+x+1]-v[start+x+1];
+        vertical[x]=min(max(0,before,current,after)/dy,20);
+        before=current;current=after;
       }
-      if(top.length<15||score>top[top.length-1].score){
-        top.push({score,grid:{ox:offset+x*sx,oy:y*sy,pw:p*sx,ph:p*sy}});top.sort((a,b)=>b.score-a.score);top.length=min(15,top.length);
+      for(let col=0;col<columns;col++){
+        const x=col+2;
+        let score=0;
+        for(let c=0;c<8;c++)score+=vertical[x+columnOffsets[c]];
+        for(let r=0;r<7;r++)score+=horizontal[horizontalStarts[r]+col];
+        if(top.length<15||score>top[top.length-1].score){
+          top.push({score,grid:{ox:offset+x*sx,oy:y*sy,pw:p*sx,ph:p*sy}});
+          top.sort((a,b)=>b.score-a.score);top.length=min(15,top.length);
+        }
       }
     }
   }

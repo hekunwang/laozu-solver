@@ -22,3 +22,9 @@ tests/*
 !tests/public-web-build.cjs
 !tests/offline-cache.cjs
 !tests/formal-talent-scoring.cjs
+!tests/recognition-grid-scores.cjs
+!tests/import-grid-pointer.cjs
+!tests/cropped-board-import.cjs
+!tests/gear-worker-boundary.cjs
+!tests/worker-recovery.cjs
+!tests/board-photo-package.cjs

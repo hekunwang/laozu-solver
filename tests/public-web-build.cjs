@@ -23,6 +23,7 @@ check(()=>assert.match(html,/三官限定热更 2611251802/));
 check(()=>assert.match(manifest.app,/^\.\/assets\/app\.[a-f0-9]{12}\.js$/));
 check(()=>assert.match(html,/<script type="module" src="\.\/assets\/app\.[a-f0-9]{12}\.js"><\/script>/));
 check(()=>assert(!html.includes('oldApp()')&&!html.includes(app),'application is external'));
+check(()=>assert(!outputApp.includes('gearWorkerParts')&&!outputApp.includes('packedGearWorkerUrl')&&!outputApp.includes(input.workerSource),'gear Worker ships as its own asset'));
 check(()=>assert(!html.includes(workerUrl)&&!html.includes('browser-talent-ocr.js')&&!html.includes('talent-glyphs.json'),'Workers/OCR module and glyph data are not preloaded'));
 check(()=>assert(artifacts.debugFiles['index.html'].toString().includes('src="./app.js"'),'debug output keeps plain app.js'));
 check(()=>assert(artifacts.files[manifest.stylesheet.slice(2)].toString().includes('.talent-picker')&&artifacts.files[manifest.stylesheet.slice(2)].toString().includes('.talent-ocr-row')&&artifacts.files[manifest.stylesheet.slice(2)].toString().includes('.config-export-dialog')));
@@ -93,6 +94,8 @@ function request(port,url,options={}){return new Promise((resolve,reject)=>{
   'mobile-ui.css':'.mobile{}','state-ui-safety.css':'.safety{}','talent-picker.css':'.picker{}',
   'talent-ocr-ui.js':"const style=el('style',{text:`.talent-ocr-row{display:flex}`});",[workerUrl.slice(2)]:input.workerSource,
   'browser-talent-ocr.js':input.browserOcrSource,'talent-lite-worker.js':input.talentLiteWorkerSource,'talent-lite-segmentation.js':input.talentLiteSegmentationSource,'talent-lite-core.js':input.talentLiteCoreSource,'data/talent-glyphs.json':input.talentGlyphsSource,
+  'board-photo/renderer.js':'/* fixture renderer */','board-photo/board.css':'/* fixture stylesheet */',
+  'board-photo/manifest.json':'{"100001":{"bytes":12}}','board-photo/images/empty.webp':'RIFF1234WEBP','board-photo/images/100001.webp':'RIFF1234WEBP',
   'assets/ocr/manifest.json':'{"ready":true}', 'assets/ocr/chi_sim.traineddata.gz':'obsolete test fixture'};
  for(const [name,value] of Object.entries(fixtureFiles)){const file=path.join(sourceRoot,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,value);}
  const readInputs=readPublicWebInputs(sourceRoot);

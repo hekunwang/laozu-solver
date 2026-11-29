@@ -134,13 +134,35 @@ function talentPicker({title,picks,search,open,target,rows,acquired,onPick}){
  ]});
 }
 function kl(){
- return r(R,{children:[talentGroupHeading('先天天赋',De,ar,innateTalentSearch,innateTalentSearchOpen,innateTalentSearchTarget),De.value.slice(4).some(Boolean)?r('p',{class:'warn small',children:'旧方案超过四格：第 5 格及之后的词条暂不参与计算。可把多余词条改为「未设」，或清空本组。'}):null,r(talentPicker,{title:'先天天赋',picks:De.value,search:innateTalentSearch,open:innateTalentSearchOpen,target:innateTalentSearchTarget,rows:z.talents,acquired:false,onPick:(index,id)=>cr(index,id)})]});
+ return r(R,{children:[
+  talentGroupHeading('先天天赋',De,ar,innateTalentSearch,innateTalentSearchOpen,innateTalentSearchTarget),
+  De.value.slice(4).some(Boolean)?r('p',{class:'warn small',children:'旧方案超过四格：第 5 格及之后的词条暂不参与计算。可把多余词条改为「未设」，或清空本组。'}):null,
+  r(talentPicker,{title:'先天天赋',picks:De.value,search:innateTalentSearch,open:innateTalentSearchOpen,target:innateTalentSearchTarget,rows:z.talents,acquired:false,onPick:(index,id)=>cr(index,id)}),
+  r(v0,{children:[
+   '只读取前 4 格。工具按武器形态匹配已摆放的法宝，计入配置中明确作用于法宝的攻击、防御、生命百分比。',
+   r('br',{}),
+   '长老星级先单独计算。天赋的攻防血百分比再与这件法宝实际生效的觉醒、光环和邻接百分比相加。',
+   r('br',{}),
+   '例如「劫麟传承」「荧惑转世」的刀形态法宝攻击和「兵主转世」的枪形态法宝攻击都计入摆盘。三条另有「法宝增伤／法宝伤害」，原表将这项列在天赋的通用属性栏，当前工具未将它计入摆盘分。',
+   r('br',{}),
+   '弟子自身属性、挖矿和竞技场效果仅作记录。天官赐福、地官赦罪、水官解厄的各 +5% 也只作用于弟子。'
+  ]})
+ ]});
 }
 function acPanel(){
  const picks=Ac.value;
  return r(R,{children:[talentGroupHeading('后天天赋',Ac,acValidate,acquiredTalentSearch,acquiredTalentSearchOpen,acquiredTalentSearchTarget),
  picks.slice(4).some(Boolean)?r('p',{class:'warn small',children:'旧方案超过四格：第 5 格及之后的词条暂不参与计算。可把多余词条改为「未设」，或清空本组。'}):null,
- r(talentPicker,{title:'后天天赋',picks,search:acquiredTalentSearch,open:acquiredTalentSearchOpen,target:acquiredTalentSearchTarget,rows:ACDB,acquired:true,onPick:(index,id)=>{const next=[...picks];next[index]=id;Ac.value=acValidate(next);K();}})]});
+ r(talentPicker,{title:'后天天赋',picks,search:acquiredTalentSearch,open:acquiredTalentSearchOpen,target:acquiredTalentSearchTarget,rows:ACDB,acquired:true,onPick:(index,id)=>{const next=[...picks];next[index]=id;Ac.value=acValidate(next);K();}}),
+ r(v0,{children:[
+  '只读取前 4 格。词条明确给法宝的效果按武器形态匹配。攻防血百分比与先天天赋相加。例如「衔珠异胎」使异形态法宝攻击 +7.5%、增伤 +3%，两项都计入。',
+  r('br',{}),
+  '法宝的增伤、暴击、暴击增伤、穿甲百分比、治疗效果、护盾效果、汲取率（2049）、破盾强化和怒气回复效率按目标和权重计分。',
+  r('br',{}),
+  '漱玉乐胎、沥泉枪胎、雪饮刀胎、招魂幡胎的汲取（2047）显示在明细中，基础系数为 0，调整倍率后仍为 0。这四条给对应形态法宝的增伤 +3% 按目标计分。',
+  r('br',{}),
+  '弟子自身的效果仅作记录。例如「背后捅刀」的穿甲和法宝增伤都属于弟子。「森罗乐异」给乐、异形态法宝生命 +10%，毒增伤 +5% 属于弟子。'
+ ]})]});
 }
 function talentGroupHeading(title,picks,normalize,search,open,target){
  return r('div',{class:'talent-group-heading',children:[r('h3',{children:title}),

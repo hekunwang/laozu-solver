@@ -1,4 +1,4 @@
-# 老祖法宝模拟器 · 三官限定天赋热更
+# 老祖法宝模拟器 · 吉时已到
 
 《我要当老祖》的法宝背包摆放工具，支持截图导入、逐件觉醒、长老星级、先后天天赋配置和多线程摆盘。计算与识别均在浏览器内完成，无须登录游戏。
 
@@ -6,7 +6,12 @@
 - [GitHub Pages](https://hekunwang.github.io/laozu-solver/)
 - [源码仓库](https://github.com/hekunwang/laozu-solver) · [更新日志](CHANGELOG.md)
 
-## 当前版本
+## 2026-11-29 · 吉时已到
+
+- 新增「真实截图」摆盘模式，可与示意图切换，并保存为 PNG。
+- 优化页面加载、摆盘计算和截图识别速度。
+
+## 法宝与天赋配置
 
 本版以正式服资源 `2611251133` 为底，三官天赋采用热更 `2611251802`。法宝和觉醒保留原有正式服配置，截图识别兼容后天天赋的新旧名称。
 
@@ -22,6 +27,7 @@
 2. 核对持有数量、每件觉醒等级、对应长老星级、先后天天赋和背包设置。
 3. 选择目标与计算时长，点击「开始计算」。可主动停止；得到有效结果后会显示最终摆盘。
 4. 使用方案保存与载入保留配置和结果。
+5. 在摆盘结果中切换「示意图」和「真实截图」。网页会记住上次显示的模式。可在「真实截图」中下载图库供离线使用、将当前摆盘保存为 PNG。
 
 截图、识别结果和计算过程均在本机处理，不需要上传图片或连接游戏服务端。工具提供的是法宝属性模型分，不模拟完整战斗，也不保证找到全局最优摆盘。
 
@@ -88,7 +94,7 @@ const finalAttribute = Math.trunc(Math.fround(boosted + 0.5));
 
 ## 本地运行与构建
 
-网页运行和构建使用已有 Node.js 环境，不需要安装第三方依赖或本机 OCR 服务。在仓库目录执行：
+网页运行和构建使用已有 Node.js 环境。克隆本仓库后，在仓库目录执行：
 
 ```sh
 node build.cjs
@@ -106,6 +112,7 @@ LAOZU_PORT=18778 node serve-web.cjs
 ```sh
 node tests/public-web-build.cjs
 node tests/offline-cache.cjs
+node tests/board-photo-package.cjs
 node tests/official-storage.cjs
 node tests/formal-talent-scoring.cjs
 ```
@@ -132,6 +139,6 @@ node tests/formal-talent-scoring.cjs
 
 ## 来源与署名
 
-原版代码及界面来自 [fradwow/laozu-solver](https://github.com/fradwow/laozu-solver)，上游基线提交为 `c3f12d16cc95e1ceb8509cf62296653bba075729`。游戏配置、名称和字形素材归原权利人所有。
+原版代码及界面来自 [fradwow/laozu-solver](https://github.com/fradwow/laozu-solver)，上游基线提交为 `c3f12d16cc95e1ceb8509cf62296653bba075729`。游戏配置、名称、字形和真实截图素材归原权利人所有。
 
 上游基线没有附带 LICENSE 文件。本仓库保留来源与署名，不为上游代码或游戏数据另行声明许可证。

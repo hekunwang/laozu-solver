@@ -1,0 +1,2640 @@
+{
+  "100001": {
+    "bytes": 884,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "100002": {
+    "bytes": 862,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "100003": {
+    "bytes": 882,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "100004": {
+    "bytes": 920,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "100005": {
+    "bytes": 884,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "100006": {
+    "bytes": 864,
+    "kind": "placeholder",
+    "reason": "未找到可核验的 1001–1006 原图"
+  },
+  "110101": {
+    "bytes": 2896,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_1_1_1"
+  },
+  "110102": {
+    "bytes": 3020,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_2_2_1"
+  },
+  "110103": {
+    "bytes": 4624,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_3_3_1"
+  },
+  "110104": {
+    "bytes": 6576,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_4_4_1"
+  },
+  "110105": {
+    "bytes": 6264,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_5_3_1"
+  },
+  "110106": {
+    "bytes": 8640,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_6_4_1"
+  },
+  "110107": {
+    "bytes": 5652,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_7_3_1"
+  },
+  "110108": {
+    "bytes": 5026,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_8_4_1"
+  },
+  "110109": {
+    "bytes": 4638,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_9_2_1"
+  },
+  "110201": {
+    "bytes": 2254,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_1_1_1"
+  },
+  "110202": {
+    "bytes": 6066,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_2_2_1"
+  },
+  "110203": {
+    "bytes": 8448,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_3_3_1"
+  },
+  "110204": {
+    "bytes": 9474,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_4_4_1"
+  },
+  "110205": {
+    "bytes": 8412,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_5_3_1"
+  },
+  "110206": {
+    "bytes": 8804,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_6_4_1"
+  },
+  "110207": {
+    "bytes": 5878,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_7_3_1"
+  },
+  "110208": {
+    "bytes": 14236,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_8_4_1"
+  },
+  "110209": {
+    "bytes": 4122,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_9_2_1"
+  },
+  "110301": {
+    "bytes": 2210,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_1_1_1"
+  },
+  "110302": {
+    "bytes": 4884,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_2_2_1"
+  },
+  "110303": {
+    "bytes": 7310,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_3_3_1"
+  },
+  "110304": {
+    "bytes": 9624,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_4_4_1"
+  },
+  "110305": {
+    "bytes": 6414,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_5_3_1"
+  },
+  "110306": {
+    "bytes": 7956,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_6_4_1"
+  },
+  "110307": {
+    "bytes": 5524,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_7_3_1"
+  },
+  "110308": {
+    "bytes": 6936,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_8_4_1"
+  },
+  "110309": {
+    "bytes": 4480,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_9_2_1"
+  },
+  "110401": {
+    "bytes": 2300,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_1_1_1"
+  },
+  "110402": {
+    "bytes": 4022,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_2_2_1"
+  },
+  "110403": {
+    "bytes": 5754,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_3_3_1"
+  },
+  "110404": {
+    "bytes": 8282,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_4_4_1"
+  },
+  "110405": {
+    "bytes": 5028,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_5_3_1"
+  },
+  "110406": {
+    "bytes": 9464,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_6_4_1"
+  },
+  "110407": {
+    "bytes": 6742,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_7_3_1"
+  },
+  "110408": {
+    "bytes": 6978,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_8_4_1"
+  },
+  "110409": {
+    "bytes": 3780,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_9_2_1"
+  },
+  "110501": {
+    "bytes": 2106,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_1_1_1"
+  },
+  "110502": {
+    "bytes": 3676,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_2_2_1"
+  },
+  "110503": {
+    "bytes": 5034,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_3_3_1"
+  },
+  "110504": {
+    "bytes": 10078,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_4_4_1"
+  },
+  "110505": {
+    "bytes": 9302,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_5_3_1"
+  },
+  "110506": {
+    "bytes": 5838,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_6_4_1"
+  },
+  "110507": {
+    "bytes": 5484,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_7_3_1"
+  },
+  "110508": {
+    "bytes": 9372,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_8_4_1"
+  },
+  "110509": {
+    "bytes": 3648,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_9_2_1"
+  },
+  "110601": {
+    "bytes": 2482,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_1_1_1"
+  },
+  "110602": {
+    "bytes": 5330,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_2_2_1"
+  },
+  "110603": {
+    "bytes": 4404,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_3_3_1"
+  },
+  "110604": {
+    "bytes": 7522,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_4_4_1"
+  },
+  "110605": {
+    "bytes": 7884,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_5_3_1"
+  },
+  "110606": {
+    "bytes": 8400,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_6_4_1"
+  },
+  "110607": {
+    "bytes": 6608,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_7_3_1"
+  },
+  "110608": {
+    "bytes": 8150,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_8_4_1"
+  },
+  "110609": {
+    "bytes": 3682,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_9_2_1"
+  },
+  "110701": {
+    "bytes": 1760,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_1_1_1"
+  },
+  "110702": {
+    "bytes": 3504,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_2_2_1"
+  },
+  "110703": {
+    "bytes": 4548,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_3_3_1"
+  },
+  "110704": {
+    "bytes": 8530,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_4_4_1"
+  },
+  "110705": {
+    "bytes": 4530,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_5_3_1"
+  },
+  "110706": {
+    "bytes": 6482,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_6_4_1"
+  },
+  "110707": {
+    "bytes": 6780,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_7_3_1"
+  },
+  "110708": {
+    "bytes": 8642,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_8_4_1"
+  },
+  "110709": {
+    "bytes": 4340,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_9_2_1"
+  },
+  "110801": {
+    "bytes": 3390,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_1_1_1"
+  },
+  "110802": {
+    "bytes": 3628,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_2_2_1"
+  },
+  "110803": {
+    "bytes": 7124,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_3_3_1"
+  },
+  "110804": {
+    "bytes": 7788,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_4_4_1"
+  },
+  "110805": {
+    "bytes": 5884,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_5_3_1"
+  },
+  "110806": {
+    "bytes": 6494,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_6_4_1"
+  },
+  "110807": {
+    "bytes": 8354,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_7_3_1"
+  },
+  "110808": {
+    "bytes": 6776,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_8_4_1"
+  },
+  "110809": {
+    "bytes": 6064,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_9_2_1"
+  },
+  "120101": {
+    "bytes": 2952,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_1_1_2"
+  },
+  "120102": {
+    "bytes": 5698,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_2_2_2"
+  },
+  "120103": {
+    "bytes": 6182,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_3_3_2"
+  },
+  "120104": {
+    "bytes": 8490,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_4_4_2"
+  },
+  "120105": {
+    "bytes": 7474,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_5_3_2"
+  },
+  "120106": {
+    "bytes": 11116,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_6_4_2"
+  },
+  "120107": {
+    "bytes": 7510,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_7_3_2"
+  },
+  "120108": {
+    "bytes": 8442,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_8_4_2"
+  },
+  "120109": {
+    "bytes": 5622,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_9_2_2"
+  },
+  "120201": {
+    "bytes": 2424,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_1_1_2"
+  },
+  "120202": {
+    "bytes": 6080,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_2_2_2"
+  },
+  "120203": {
+    "bytes": 9570,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_3_3_2"
+  },
+  "120204": {
+    "bytes": 11876,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_4_4_2"
+  },
+  "120205": {
+    "bytes": 8948,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_5_3_2"
+  },
+  "120206": {
+    "bytes": 9580,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_6_4_2"
+  },
+  "120207": {
+    "bytes": 7192,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_7_3_2"
+  },
+  "120208": {
+    "bytes": 13176,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_8_4_2"
+  },
+  "120209": {
+    "bytes": 4844,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_9_2_2"
+  },
+  "120301": {
+    "bytes": 2736,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_1_1_2"
+  },
+  "120302": {
+    "bytes": 6122,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_2_2_2"
+  },
+  "120303": {
+    "bytes": 9296,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_3_3_2"
+  },
+  "120304": {
+    "bytes": 12660,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_4_4_2"
+  },
+  "120305": {
+    "bytes": 6884,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_5_3_2"
+  },
+  "120306": {
+    "bytes": 8316,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_6_4_2"
+  },
+  "120307": {
+    "bytes": 8016,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_7_3_2"
+  },
+  "120308": {
+    "bytes": 10624,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_8_4_2"
+  },
+  "120309": {
+    "bytes": 5550,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_9_2_2"
+  },
+  "120401": {
+    "bytes": 2872,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_1_1_2"
+  },
+  "120402": {
+    "bytes": 5680,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_2_2_2"
+  },
+  "120403": {
+    "bytes": 7280,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_3_3_2"
+  },
+  "120404": {
+    "bytes": 9404,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_4_4_2"
+  },
+  "120405": {
+    "bytes": 8218,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_5_3_2"
+  },
+  "120406": {
+    "bytes": 11132,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_6_4_2"
+  },
+  "120407": {
+    "bytes": 7016,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_7_3_2"
+  },
+  "120408": {
+    "bytes": 8488,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_8_4_2"
+  },
+  "120409": {
+    "bytes": 4712,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_9_2_2"
+  },
+  "120501": {
+    "bytes": 2532,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_1_1_2"
+  },
+  "120502": {
+    "bytes": 3948,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_2_2_2"
+  },
+  "120503": {
+    "bytes": 6144,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_3_3_2"
+  },
+  "120504": {
+    "bytes": 12362,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_4_4_2"
+  },
+  "120505": {
+    "bytes": 10536,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_5_3_2"
+  },
+  "120506": {
+    "bytes": 6918,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_6_4_2"
+  },
+  "120507": {
+    "bytes": 11822,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_7_3_2"
+  },
+  "120508": {
+    "bytes": 12904,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_8_4_2"
+  },
+  "120509": {
+    "bytes": 6668,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_9_2_2"
+  },
+  "120601": {
+    "bytes": 3172,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_1_1_2"
+  },
+  "120602": {
+    "bytes": 6800,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_2_2_2"
+  },
+  "120603": {
+    "bytes": 8620,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_3_3_2"
+  },
+  "120604": {
+    "bytes": 11800,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_4_4_2"
+  },
+  "120605": {
+    "bytes": 8518,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_5_3_2"
+  },
+  "120606": {
+    "bytes": 9406,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_6_4_2"
+  },
+  "120607": {
+    "bytes": 9590,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_7_3_2"
+  },
+  "120608": {
+    "bytes": 9778,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_8_4_2"
+  },
+  "120609": {
+    "bytes": 5010,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_9_2_2"
+  },
+  "120701": {
+    "bytes": 2616,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_1_1_2"
+  },
+  "120702": {
+    "bytes": 4664,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_2_2_2"
+  },
+  "120703": {
+    "bytes": 6884,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_3_3_2"
+  },
+  "120704": {
+    "bytes": 8318,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_4_4_2"
+  },
+  "120705": {
+    "bytes": 7824,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_5_3_2"
+  },
+  "120706": {
+    "bytes": 10492,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_6_4_2"
+  },
+  "120707": {
+    "bytes": 7684,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_7_3_2"
+  },
+  "120708": {
+    "bytes": 10422,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_8_4_2"
+  },
+  "120709": {
+    "bytes": 4680,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_9_2_2"
+  },
+  "120801": {
+    "bytes": 3896,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_1_1_2"
+  },
+  "120802": {
+    "bytes": 5210,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_2_2_2"
+  },
+  "120803": {
+    "bytes": 8898,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_3_3_2"
+  },
+  "120804": {
+    "bytes": 10054,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_4_4_2"
+  },
+  "120805": {
+    "bytes": 8120,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_5_3_2"
+  },
+  "120806": {
+    "bytes": 10792,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_6_4_2"
+  },
+  "120807": {
+    "bytes": 10696,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_7_3_2"
+  },
+  "120808": {
+    "bytes": 10108,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_8_4_2"
+  },
+  "120809": {
+    "bytes": 6754,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_9_2_2"
+  },
+  "130101": {
+    "bytes": 3880,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_1_1_3"
+  },
+  "130102": {
+    "bytes": 5692,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_2_2_3"
+  },
+  "130103": {
+    "bytes": 8114,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_3_3_3"
+  },
+  "130104": {
+    "bytes": 12094,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_4_4_3"
+  },
+  "130105": {
+    "bytes": 8888,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_5_3_3"
+  },
+  "130106": {
+    "bytes": 11790,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_6_4_3"
+  },
+  "130107": {
+    "bytes": 8114,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_7_3_3"
+  },
+  "130108": {
+    "bytes": 9926,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_8_4_3"
+  },
+  "130109": {
+    "bytes": 6638,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_9_2_3"
+  },
+  "130201": {
+    "bytes": 3526,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_1_1_3"
+  },
+  "130202": {
+    "bytes": 7886,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_2_2_3"
+  },
+  "130203": {
+    "bytes": 10054,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_3_3_3"
+  },
+  "130204": {
+    "bytes": 14210,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_4_4_3"
+  },
+  "130205": {
+    "bytes": 9890,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_5_3_3"
+  },
+  "130206": {
+    "bytes": 11204,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_6_4_3"
+  },
+  "130207": {
+    "bytes": 9000,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_7_3_3"
+  },
+  "130208": {
+    "bytes": 12352,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_8_4_3"
+  },
+  "130209": {
+    "bytes": 5554,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_9_2_3"
+  },
+  "130301": {
+    "bytes": 3288,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_1_1_3"
+  },
+  "130302": {
+    "bytes": 6658,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_2_2_3"
+  },
+  "130303": {
+    "bytes": 9968,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_3_3_3"
+  },
+  "130304": {
+    "bytes": 15046,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_4_4_3"
+  },
+  "130305": {
+    "bytes": 8030,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_5_3_3"
+  },
+  "130306": {
+    "bytes": 8838,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_6_4_3"
+  },
+  "130307": {
+    "bytes": 9408,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_7_3_3"
+  },
+  "130308": {
+    "bytes": 13624,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_8_4_3"
+  },
+  "130309": {
+    "bytes": 6506,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_9_2_3"
+  },
+  "130401": {
+    "bytes": 3616,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_1_1_3"
+  },
+  "130402": {
+    "bytes": 6962,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_2_2_3"
+  },
+  "130403": {
+    "bytes": 9818,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_3_3_3"
+  },
+  "130404": {
+    "bytes": 11082,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_4_4_3"
+  },
+  "130405": {
+    "bytes": 10200,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_5_3_3"
+  },
+  "130406": {
+    "bytes": 13550,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_6_4_3"
+  },
+  "130407": {
+    "bytes": 8132,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_7_3_3"
+  },
+  "130408": {
+    "bytes": 12364,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_8_4_3"
+  },
+  "130409": {
+    "bytes": 6006,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_9_2_3"
+  },
+  "130501": {
+    "bytes": 3582,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_1_1_3"
+  },
+  "130502": {
+    "bytes": 5692,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_2_2_3"
+  },
+  "130503": {
+    "bytes": 7530,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_3_3_3"
+  },
+  "130504": {
+    "bytes": 13020,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_4_4_3"
+  },
+  "130505": {
+    "bytes": 11880,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_5_3_3"
+  },
+  "130506": {
+    "bytes": 10448,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_6_4_3"
+  },
+  "130507": {
+    "bytes": 13422,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_7_3_3"
+  },
+  "130508": {
+    "bytes": 15328,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_8_4_3"
+  },
+  "130509": {
+    "bytes": 7396,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_9_2_3"
+  },
+  "130601": {
+    "bytes": 3784,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_1_1_3"
+  },
+  "130602": {
+    "bytes": 7794,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_2_2_3"
+  },
+  "130603": {
+    "bytes": 10472,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_3_3_3"
+  },
+  "130604": {
+    "bytes": 13902,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_4_4_3"
+  },
+  "130605": {
+    "bytes": 9948,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_5_3_3"
+  },
+  "130606": {
+    "bytes": 11300,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_6_4_3"
+  },
+  "130607": {
+    "bytes": 10940,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_7_3_3"
+  },
+  "130608": {
+    "bytes": 14710,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_8_4_3"
+  },
+  "130609": {
+    "bytes": 6394,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_9_2_3"
+  },
+  "130701": {
+    "bytes": 3194,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_1_1_3"
+  },
+  "130702": {
+    "bytes": 5142,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_2_2_3"
+  },
+  "130703": {
+    "bytes": 7640,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_3_3_3"
+  },
+  "130704": {
+    "bytes": 10846,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_4_4_3"
+  },
+  "130705": {
+    "bytes": 9258,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_5_3_3"
+  },
+  "130706": {
+    "bytes": 12088,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_6_4_3"
+  },
+  "130707": {
+    "bytes": 9500,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_7_3_3"
+  },
+  "130708": {
+    "bytes": 12082,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_8_4_3"
+  },
+  "130709": {
+    "bytes": 5564,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_9_2_3"
+  },
+  "130801": {
+    "bytes": 4116,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_1_1_3"
+  },
+  "130802": {
+    "bytes": 5694,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_2_2_3"
+  },
+  "130803": {
+    "bytes": 10480,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_3_3_3"
+  },
+  "130804": {
+    "bytes": 11080,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_4_4_3"
+  },
+  "130805": {
+    "bytes": 8580,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_5_3_3"
+  },
+  "130806": {
+    "bytes": 12340,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_6_4_3"
+  },
+  "130807": {
+    "bytes": 11150,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_7_3_3"
+  },
+  "130808": {
+    "bytes": 11916,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_8_4_3"
+  },
+  "130809": {
+    "bytes": 7584,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_9_2_3"
+  },
+  "140101": {
+    "bytes": 4368,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_1_1_4"
+  },
+  "140102": {
+    "bytes": 7142,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_2_2_4"
+  },
+  "140103": {
+    "bytes": 10142,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_3_3_4"
+  },
+  "140104": {
+    "bytes": 14496,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_4_4_4"
+  },
+  "140105": {
+    "bytes": 9946,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_5_3_4"
+  },
+  "140106": {
+    "bytes": 14608,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_6_4_4"
+  },
+  "140107": {
+    "bytes": 10270,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_7_3_4"
+  },
+  "140108": {
+    "bytes": 12352,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_8_4_4"
+  },
+  "140109": {
+    "bytes": 6998,
+    "kind": "sprite",
+    "sha256": "a0de4943a89920e4cf1b7f1ba2c13695f74e4d76896367239f8c116e23490f48",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/17j4j0u.bin",
+    "sprite": "Equip_Gold_9_2_4"
+  },
+  "140201": {
+    "bytes": 4364,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_1_1_4"
+  },
+  "140202": {
+    "bytes": 8334,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_2_2_4"
+  },
+  "140203": {
+    "bytes": 10950,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_3_3_4"
+  },
+  "140204": {
+    "bytes": 16274,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_4_4_4"
+  },
+  "140205": {
+    "bytes": 10890,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_5_3_4"
+  },
+  "140206": {
+    "bytes": 13850,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_6_4_4"
+  },
+  "140207": {
+    "bytes": 11078,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_7_3_4"
+  },
+  "140208": {
+    "bytes": 12454,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_8_4_4"
+  },
+  "140209": {
+    "bytes": 6028,
+    "kind": "sprite",
+    "sha256": "c8d15a5c62bcbf41c04ed35c8849ba57bbe10431bf3b47e7cbee9d7ba0d36927",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/39678vb.bin",
+    "sprite": "Equip_Wood_9_2_4"
+  },
+  "140301": {
+    "bytes": 3726,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_1_1_4"
+  },
+  "140302": {
+    "bytes": 7996,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_2_2_4"
+  },
+  "140303": {
+    "bytes": 10628,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_3_3_4"
+  },
+  "140304": {
+    "bytes": 16296,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_4_4_4"
+  },
+  "140305": {
+    "bytes": 8758,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_5_3_4"
+  },
+  "140306": {
+    "bytes": 9628,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_6_4_4"
+  },
+  "140307": {
+    "bytes": 10910,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_7_3_4"
+  },
+  "140308": {
+    "bytes": 15650,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_8_4_4"
+  },
+  "140309": {
+    "bytes": 8698,
+    "kind": "sprite",
+    "sha256": "b50a164b786744e012cb31a380dd1d892a6fa36b39a0bac169b46b63d7cc923a",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/3cpxpxb.bin",
+    "sprite": "Equip_Water_9_2_4"
+  },
+  "140401": {
+    "bytes": 4320,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_1_1_4"
+  },
+  "140402": {
+    "bytes": 8720,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_2_2_4"
+  },
+  "140403": {
+    "bytes": 13050,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_3_3_4"
+  },
+  "140404": {
+    "bytes": 14926,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_4_4_4"
+  },
+  "140405": {
+    "bytes": 12630,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_5_3_4"
+  },
+  "140406": {
+    "bytes": 14106,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_6_4_4"
+  },
+  "140407": {
+    "bytes": 11176,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_7_3_4"
+  },
+  "140408": {
+    "bytes": 17252,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_8_4_4"
+  },
+  "140409": {
+    "bytes": 7654,
+    "kind": "sprite",
+    "sha256": "55a13bc7db6bda3dce6dd7baee6a09381156feed4e0a3f9b01c2dcd7b0b4e90d",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/2q3dpnk.bin",
+    "sprite": "Equip_Fire_9_2_4"
+  },
+  "140501": {
+    "bytes": 4730,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_1_1_4"
+  },
+  "140502": {
+    "bytes": 7206,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_2_2_4"
+  },
+  "140503": {
+    "bytes": 12638,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_3_3_4"
+  },
+  "140504": {
+    "bytes": 15846,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_4_4_4"
+  },
+  "140505": {
+    "bytes": 14432,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_5_3_4"
+  },
+  "140506": {
+    "bytes": 12758,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_6_4_4"
+  },
+  "140507": {
+    "bytes": 14124,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_7_3_4"
+  },
+  "140508": {
+    "bytes": 15966,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_8_4_4"
+  },
+  "140509": {
+    "bytes": 8164,
+    "kind": "sprite",
+    "sha256": "5769bddce4451a04603a0399fac9ee5ddd32c5a89310532d6b9ecc87192693a8",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/kh565t.bin",
+    "sprite": "Equip_Soil_9_2_4"
+  },
+  "140601": {
+    "bytes": 4354,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_1_1_4"
+  },
+  "140602": {
+    "bytes": 8972,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_2_2_4"
+  },
+  "140603": {
+    "bytes": 12130,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_3_3_4"
+  },
+  "140604": {
+    "bytes": 15874,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_4_4_4"
+  },
+  "140605": {
+    "bytes": 11362,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_5_3_4"
+  },
+  "140606": {
+    "bytes": 12384,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_6_4_4"
+  },
+  "140607": {
+    "bytes": 12396,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_7_3_4"
+  },
+  "140608": {
+    "bytes": 17424,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_8_4_4"
+  },
+  "140609": {
+    "bytes": 8030,
+    "kind": "sprite",
+    "sha256": "387b8df7f51e863438fd71591e8c972246d38b82f4fd11d00caf03c550118d8b",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/21ghf9y.bin",
+    "sprite": "Equip_Thunder_9_2_4"
+  },
+  "140701": {
+    "bytes": 3646,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_1_1_4"
+  },
+  "140702": {
+    "bytes": 6578,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_2_2_4"
+  },
+  "140703": {
+    "bytes": 9502,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_3_3_4"
+  },
+  "140704": {
+    "bytes": 12392,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_4_4_4"
+  },
+  "140705": {
+    "bytes": 10696,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_5_3_4"
+  },
+  "140706": {
+    "bytes": 13284,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_6_4_4"
+  },
+  "140707": {
+    "bytes": 10206,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_7_3_4"
+  },
+  "140708": {
+    "bytes": 12660,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_8_4_4"
+  },
+  "140709": {
+    "bytes": 7344,
+    "kind": "sprite",
+    "sha256": "10a5bc54682ae1dd3dea8260d08887818e0890063bb2ef72a785e5c701567208",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1xhiiit.bin",
+    "sprite": "Equip_Heretical_9_2_4"
+  },
+  "140801": {
+    "bytes": 4390,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_1_1_4"
+  },
+  "140802": {
+    "bytes": 6212,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_2_2_4"
+  },
+  "140803": {
+    "bytes": 11588,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_3_3_4"
+  },
+  "140804": {
+    "bytes": 11846,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_4_4_4"
+  },
+  "140805": {
+    "bytes": 8412,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_5_3_4"
+  },
+  "140806": {
+    "bytes": 12676,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_6_4_4"
+  },
+  "140807": {
+    "bytes": 12556,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_7_3_4"
+  },
+  "140808": {
+    "bytes": 13298,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_8_4_4"
+  },
+  "140809": {
+    "bytes": 8676,
+    "kind": "sprite",
+    "sha256": "1afb8e842e801b6fa3453ac45094b306444edd26cfacc328b4f3bb02ff045e56",
+    "source": "output/laozu-water-hammer/latest/water-hammer-2611251802.apk!assets/data/1p0ami9.bin",
+    "sprite": "Equip_Aespect_9_2_4"
+  },
+  "150103": {
+    "bytes": 15430,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_3_4_5"
+  },
+  "150104": {
+    "bytes": 17326,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_4_5_5"
+  },
+  "150105": {
+    "bytes": 14458,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_5_4_5"
+  },
+  "150106": {
+    "bytes": 16254,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_6_5_5"
+  },
+  "150107": {
+    "bytes": 16054,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_7_4_5"
+  },
+  "150108": {
+    "bytes": 18656,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_8_5_5"
+  },
+  "150109": {
+    "bytes": 10806,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_9_3_5"
+  },
+  "150110": {
+    "bytes": 12446,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_10_3_5"
+  },
+  "150203": {
+    "bytes": 16058,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_3_4_5"
+  },
+  "150204": {
+    "bytes": 22820,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_4_5_5"
+  },
+  "150205": {
+    "bytes": 13626,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_7_4_5"
+  },
+  "150206": {
+    "bytes": 17448,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_6_5_5"
+  },
+  "150207": {
+    "bytes": 17424,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_5_4_5"
+  },
+  "150208": {
+    "bytes": 18142,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_8_5_5"
+  },
+  "150209": {
+    "bytes": 14084,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_9_3_5"
+  },
+  "150210": {
+    "bytes": 12900,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_10_3_5"
+  },
+  "150303": {
+    "bytes": 13682,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_3_4_5"
+  },
+  "150304": {
+    "bytes": 18180,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_4_5_5"
+  },
+  "150305": {
+    "bytes": 11320,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_5_4_5"
+  },
+  "150306": {
+    "bytes": 17230,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_6_5_5"
+  },
+  "150307": {
+    "bytes": 15082,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_7_4_5"
+  },
+  "150308": {
+    "bytes": 19890,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_8_5_5"
+  },
+  "150309": {
+    "bytes": 14238,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_9_3_5"
+  },
+  "150310": {
+    "bytes": 10446,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_10_3_5"
+  },
+  "150403": {
+    "bytes": 13214,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_3_4_5"
+  },
+  "150404": {
+    "bytes": 19372,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_4_5_5"
+  },
+  "150405": {
+    "bytes": 14244,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_5_4_5"
+  },
+  "150406": {
+    "bytes": 17036,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_6_5_5"
+  },
+  "150407": {
+    "bytes": 14610,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_7_4_5"
+  },
+  "150408": {
+    "bytes": 17234,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_8_5_5"
+  },
+  "150409": {
+    "bytes": 14080,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_9_3_5"
+  },
+  "150410": {
+    "bytes": 12792,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_10_3_5"
+  },
+  "150503": {
+    "bytes": 16522,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_3_4_5"
+  },
+  "150504": {
+    "bytes": 19096,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_4_5_5"
+  },
+  "150505": {
+    "bytes": 14432,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_5_4_5"
+  },
+  "150506": {
+    "bytes": 19652,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_6_5_5"
+  },
+  "150507": {
+    "bytes": 18056,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_7_4_5"
+  },
+  "150508": {
+    "bytes": 22034,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_8_5_5"
+  },
+  "150509": {
+    "bytes": 12114,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_9_5_5"
+  },
+  "150510": {
+    "bytes": 12338,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_10_5_5"
+  },
+  "150603": {
+    "bytes": 16724,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_3_4_5"
+  },
+  "150604": {
+    "bytes": 20680,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_4_5_5"
+  },
+  "150605": {
+    "bytes": 15974,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_5_4_5"
+  },
+  "150606": {
+    "bytes": 18746,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_6_5_5"
+  },
+  "150607": {
+    "bytes": 17778,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_7_4_5"
+  },
+  "150608": {
+    "bytes": 21360,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_8_5_5"
+  },
+  "150609": {
+    "bytes": 9394,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_9_3_5"
+  },
+  "150610": {
+    "bytes": 12406,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_10_3_5"
+  },
+  "150703": {
+    "bytes": 6554,
+    "kind": "screenshot",
+    "sha256": "d82a7d90ba1e4396f4366956087e7a37de59f67f59f8e26f6104f805787b7676",
+    "source": "outputs/laozu-prerelease-recognition-20261016/captures/train-bloodfork.png"
+  },
+  "150704": {
+    "bytes": 22158,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_4_5_5"
+  },
+  "150705": {
+    "bytes": 16172,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_5_4_5"
+  },
+  "150706": {
+    "bytes": 18534,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_6_5_5"
+  },
+  "150707": {
+    "bytes": 17316,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_7_4_5"
+  },
+  "150708": {
+    "bytes": 19352,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_8_5_5"
+  },
+  "150709": {
+    "bytes": 11630,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_9_3_5"
+  },
+  "150710": {
+    "bytes": 11066,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_10_3_5"
+  },
+  "150803": {
+    "bytes": 15068,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_3_4_5"
+  },
+  "150804": {
+    "bytes": 20458,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_4_5_5"
+  },
+  "150805": {
+    "bytes": 14976,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_5_4_5"
+  },
+  "150806": {
+    "bytes": 17940,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_6_5_5"
+  },
+  "150807": {
+    "bytes": 14696,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_7_4_5"
+  },
+  "150808": {
+    "bytes": 17028,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_8_4_5"
+  },
+  "150809": {
+    "bytes": 10386,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_9_4_5"
+  },
+  "150810": {
+    "bytes": 11862,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_10_3_5"
+  },
+  "200001": {
+    "bytes": 340,
+    "kind": "empty",
+    "source": "原版截图空格裁片"
+  },
+  "250103": {
+    "bytes": 17078,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_11_4_5"
+  },
+  "250104": {
+    "bytes": 18810,
+    "kind": "sprite",
+    "sha256": "066749efe23e4bbf195aabc33162498999b42b5784a07fa10bd7ffaff2357b5a",
+    "source": "artifacts/laozu-live-2609021256/raw/web/177hk2y.bin",
+    "sprite": "Equip_RB_Gold_12_5_5"
+  },
+  "250203": {
+    "bytes": 18834,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_11_4_5"
+  },
+  "250204": {
+    "bytes": 20722,
+    "kind": "sprite",
+    "sha256": "dbad34f6150bda1e6fc05c33422b4fc82e041b6301796d9320f6dcc9ee29c2dc",
+    "source": "artifacts/laozu-live-2609021256/raw/web/38qka15.bin",
+    "sprite": "Equip_RB_Wood_12_5_5"
+  },
+  "250303": {
+    "bytes": 16814,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_13_4_5"
+  },
+  "250304": {
+    "bytes": 19172,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_14_5_5"
+  },
+  "250305": {
+    "bytes": 15812,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_11_4_5"
+  },
+  "250306": {
+    "bytes": 19106,
+    "kind": "sprite",
+    "sha256": "3e5af70023d16740b38602ec2d345142469e8e051da81480865427dd6083b422",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/31i9qdh.bin",
+    "sprite": "Equip_RB_Water_12_5_5"
+  },
+  "250403": {
+    "bytes": 13638,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_11_4_5"
+  },
+  "250404": {
+    "bytes": 22050,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_12_5_5"
+  },
+  "250405": {
+    "bytes": 15766,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_13_4_5"
+  },
+  "250406": {
+    "bytes": 17624,
+    "kind": "sprite",
+    "sha256": "390be71157731df5eda1338a43e0cbd5f8f1b8fb5109eba9948c41202871cc6e",
+    "source": "output/laozu-water-hammer/latest/merged/data/2pnqqpe.bin",
+    "sprite": "Equip_RB_Fire_14_5_5"
+  },
+  "250503": {
+    "bytes": 16500,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_11_4_5"
+  },
+  "250504": {
+    "bytes": 21108,
+    "kind": "sprite",
+    "sha256": "5747c5c1c122bd33c32d4de46d022d5fd3e0cfc2dec881da6a0fac6572953706",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/k5i77n.bin",
+    "sprite": "Equip_RB_Soil_12_5_5"
+  },
+  "250603": {
+    "bytes": 17528,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_11_4_5"
+  },
+  "250604": {
+    "bytes": 21868,
+    "kind": "sprite",
+    "sha256": "a23f9a3907818345643dcea06c661a57c4faa578c9b763107929c4e878ad1e49",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/p1s5xu.bin",
+    "sprite": "Equip_RB_Thunder_12_5_5"
+  },
+  "250703": {
+    "bytes": 18288,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_11_4_5"
+  },
+  "250704": {
+    "bytes": 20796,
+    "kind": "sprite",
+    "sha256": "69e7ef6a336bce03e53f38720dc01cb57aae35bcd4c39d99181f3a255d4de4f7",
+    "source": "output/laozu-water-hammer/latest/merged/data/2x3smj3.bin",
+    "sprite": "Equip_RB_Heretical_12_5_5"
+  },
+  "250803": {
+    "bytes": 15636,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_11_4_5"
+  },
+  "250804": {
+    "bytes": 16644,
+    "kind": "sprite",
+    "sha256": "9cd0b89c6a57eb3dd47fceba656c3b219bedaf2c7610d2f7e44ac64de8952ee5",
+    "source": "outputs/laozu-offline-2611031142-20261104/merged/data/ghxcuf.bin",
+    "sprite": "Equip_RB_Aespect_12_5_5"
+  }
+}

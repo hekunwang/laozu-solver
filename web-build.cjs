@@ -1,6 +1,5 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {packageGearWorker}=require('./gear-worker-package.cjs');
 const {addOfflineSupport}=require('./offline-support.cjs');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const bytes=value=>Buffer.isBuffer(value)?value:Buffer.from(String(value),'utf8');
@@ -75,7 +74,7 @@ function inlineTalentClient(app,client){
   if([...app.matchAll(loader)].length!==1)throw Error('Lazy talent OCR module URL missing or duplicated in app');
   return app.replace(loader,()=> 'Promise.resolve('+begin+client+end+')');
 }
-function createPublicWebArtifacts({upstreamHtml,app,resourceManifest,releaseTitle,extraCss=[],reviewCss='',workerUrl,workerSource,browserOcrSource,talentLiteWorkerSource,talentLiteSegmentationSource,talentLiteCoreSource,talentGlyphsSource,notices={}}){
+function createPublicWebArtifacts({upstreamHtml,app,resourceManifest,releaseTitle,extraCss=[],reviewCss='',workerUrl,workerSource,browserOcrSource,talentLiteWorkerSource,talentLiteSegmentationSource,talentLiteCoreSource,talentGlyphsSource,notices={},photoGallery}){
   if(!app||app.includes('SCREENSHOT_RECOGNITION_WORKER_BASE64')||app.includes('/api/screenshot-recognition')||app.includes('/api/talent-ocr'))throw Error('Public app still contains an inline Worker or a local-service dependency');
   if(recognitionWorkerReference(app)!==workerUrl)throw Error('Recognition Worker asset does not match app');
   if(typeof workerSource!=='string'||!workerSource.length)throw Error('Recognition Worker asset is missing');
@@ -86,12 +85,15 @@ function createPublicWebArtifacts({upstreamHtml,app,resourceManifest,releaseTitl
   if(scripts.length!==1)throw Error('Expected exactly one upstream app module');
   const styles=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(match=>match[1]);
   html=html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'');
-  const css=[...styles,AWAKENING_CSS,...extraCss,reviewCss,CONFIG_EXPORT_CSS].join('\n');
-  app=packageGearWorker(app,workerSource);
+  const css=[...styles,AWAKENING_CSS,...extraCss,reviewCss,CONFIG_EXPORT_CSS,photoGallery?.css??''].join('\n');
   const appName='assets/app.'+hash(app).slice(0,12)+'.js',cssName='assets/app.'+hash(css).slice(0,12)+'.css';
   const appTag=url=>'<script type="module" src="'+url+'"></script>';
   html=html.replace(scripts[0][0],appTag('./'+appName));
   if(!html.includes('</head>')||!html.includes('</body>'))throw Error('Upstream document boundaries missing');
+  if(photoGallery){
+    const {version,bytes}=photoGallery.manifest;
+    html=html.replace('</head>','<script defer src="./'+photoGallery.script+'" data-gallery-version="'+version+'" data-gallery-bytes="'+bytes+'"></script>\n</head>');
+  }
   html=html.replace('</head>','<link rel="stylesheet" href="./'+cssName+'">\n</head>');
   const preview=resourceManifest.channel==='prerelease',title=preview?'先遣验证版':releaseTitle;
   if(typeof title!=='string'||!title.trim())throw Error('Missing release title');
@@ -105,29 +107,36 @@ function createPublicWebArtifacts({upstreamHtml,app,resourceManifest,releaseTitl
   const separateTalentSource=talentVersion!==resourceManifest.resourceVersion || talentChannel!==resourceManifest.channel;
   const talentSource=/^\d+$/.test(talentVersion||'') && separateTalentSource
     ? '；后天特性名称来自'+(talentChannel==='formal'?'正式服':'先遣服')+' '+talentVersion : '';
-  html=html.replace('<div id="app"></div>',()=>`<div style="padding:10px 16px;text-align:center;border-bottom:1px solid #dec9ab;background:#fff7e8;color:#604833;font-size:13px">${edition}<details><summary>来源与版本</summary>${preview?'先遣':'正式服'}资源 ${String(resourceManifest.resourceVersion).replace(/[<>&"]/g,'')}${innateTalentSource}${talentSource}。原作者 <a href="https://github.com/fradwow/laozu-solver" target="_blank" rel="noopener">fradwow/laozu-solver</a>；更新 ${String(resourceManifest.builtForDate).replace(/[<>&"]/g,'')}。<a href="https://github.com/hekunwang/laozu-solver" target="_blank" rel="noopener">项目源码</a>。</details></div><div id="app"></div>`);
-  const files={'index.html':bytes(html),[appName]:bytes(app),[cssName]:bytes(css),[workerUrl.slice(2)]:bytes(workerSource),...talentLite.files};
-  files['SOURCE_NOTICES.txt']=bytes('原版代码及界面来源：https://github.com/fradwow/laozu-solver\n本版本源码：https://github.com/hekunwang/laozu-solver\n游戏配置、名称及字形素材归原权利人所有。上游基线未附带 LICENSE 文件；本包保留来源与署名，不为上游代码或游戏数据另行声明许可证。\n天赋识别使用固定词表与字形数据，在浏览器内运行；字库按需加载，不包含通用 OCR 模型或原始字体文件。\n');
+  html=html.replace('<div id="app"></div>',()=>`<div style="padding:10px 16px;text-align:center;border-bottom:1px solid #dec9ab;background:#fff7e8;color:#604833;font-size:13px">${edition}<details><summary>来源与版本</summary>${preview?'先遣':'正式服'}资源 ${String(resourceManifest.resourceVersion).replace(/[<>&"]/g,'')}${innateTalentSource}${talentSource}。原作者 <a href="https://github.com/fradwow/laozu-solver" target="_blank" rel="noopener">fradwow/laozu-solver</a>；配置更新 ${String(resourceManifest.builtForDate).replace(/[<>&"]/g,'')}。<a href="https://github.com/hekunwang/laozu-solver" target="_blank" rel="noopener">项目源码</a>。</details></div><div id="app"></div>`);
+  const files={'index.html':bytes(html),[appName]:bytes(app),[cssName]:bytes(css),[workerUrl.slice(2)]:bytes(workerSource),...talentLite.files,...(photoGallery?{[photoGallery.script]:photoGallery.runtime}:{})};
+  files['SOURCE_NOTICES.txt']=bytes('原版代码及界面来源：https://github.com/fradwow/laozu-solver\n本版本源码：https://github.com/hekunwang/laozu-solver\n游戏配置、名称、字形、法宝图集和游戏截图素材归原权利人所有。真实截图使用原版法宝精灵及已标注的截图裁片；六件缺少原图的法宝使用带标记的代用图。上游基线未附带 LICENSE 文件；本包保留来源与署名，不为上游代码或游戏数据另行声明许可证。\n天赋识别使用固定词表与字形数据，在浏览器内运行；字库按需加载，不包含通用 OCR 模型或原始字体文件。\n');
   for(const [name,value] of Object.entries(notices))files[relativeName(name)]=bytes(value);
   const offline=addOfflineSupport(files);
   html=files['index.html'].toString();
+  if(photoGallery){
+    const immutable='/board-photo/'+photoGallery.manifest.version+'/*\n  Cache-Control: public, max-age=31536000, immutable\n';
+    files['_headers']=Buffer.concat([files['_headers'],Buffer.from(immutable)]);
+  }
   const manifest={format:'laozu-public-web-v1',resourceVersion:resourceManifest.resourceVersion,builtForDate:resourceManifest.builtForDate,offline,
     app:'./'+appName,stylesheet:'./'+cssName,recognitionWorker:workerUrl,
     ...(innateTalentSource ? {innateTalentHotfixVersion} : {}),
     ...(talentVersion ? {acquiredTalentNameSource:resourceManifest.acquiredTalentNameSource} : {}),
-    talentOcr:talentLite.manifest,
+    talentOcr:talentLite.manifest,...(photoGallery?{boardPhoto:photoGallery.manifest}:{}),
     files:Object.entries(files).map(([name,value])=>({name,bytes:value.length,sha256:hash(value)}))};
+  // Versioned gallery images and their one-click archive are optional. The
+  // shell manifest identifies the whole set by its archive digest.
+  if(photoGallery)Object.assign(files,photoGallery.optionalFiles);
   files['manifest.json']=bytes(JSON.stringify(manifest,null,2)+'\n');
   // Debug app.js is outside the fingerprinted web/ offline release.
   const debugHtml=html.replace(/<script defer src="\.\/assets\/offline-client\.[a-f0-9]{12}\.js"><\/script>\n/,'').replace(/<button type="button" id="offline-status"[\s\S]*?<\/button>/,'').replace('<link rel="manifest" href="./app.webmanifest">\n','');
-  const debugFiles={'index.html':bytes(debugHtml.replace(appTag('./'+appName),appTag('./app.js'))),'app.js':bytes(app),[cssName]:files[cssName],...talentLite.files};
+  const debugFiles={'index.html':bytes(debugHtml.replace(appTag('./'+appName),appTag('./app.js'))),'app.js':bytes(app),[cssName]:files[cssName],...talentLite.files,...(photoGallery?{[photoGallery.script]:photoGallery.runtime,...photoGallery.optionalFiles}:{})};
   return {files,debugFiles,manifest};
 }
 function readPublicWebInputs(root){
   const read=name=>fs.readFileSync(path.join(root,name),'utf8'),app=read('app.js'),workerUrl=recognitionWorkerReference(app);
   const notices={};
   for(const name of ['LICENSE','LICENSE.txt','LICENSE.md','NOTICE','NOTICE.txt','THIRD_PARTY_NOTICES.txt','THIRD_PARTY_NOTICES.md'])if(fs.existsSync(path.join(root,name)))notices[name]=fs.readFileSync(path.join(root,name));
-  return {upstreamHtml:read('upstream.html'),app,resourceManifest:JSON.parse(read('data/manifest.json')),releaseTitle:JSON.parse(read('data/release-notes.json')).title,
+  return {photoGallery:require('./board-photo-package.cjs').readPhotoGallery(root),upstreamHtml:read('upstream.html'),app,resourceManifest:JSON.parse(read('data/manifest.json')),releaseTitle:JSON.parse(read('data/release-notes.json')).title,
     extraCss:['mobile-ui.css','state-ui-safety.css','talent-picker.css'].map(read),reviewCss:extractReviewCss(read('talent-ocr-ui.js')),
     workerUrl,workerSource:read(workerUrl.slice(2)),browserOcrSource:read('browser-talent-ocr.js'),
     talentLiteWorkerSource:read('talent-lite-worker.js'),talentLiteSegmentationSource:read('talent-lite-segmentation.js'),talentLiteCoreSource:read('talent-lite-core.js'),talentGlyphsSource:read('data/talent-glyphs.json'),notices};

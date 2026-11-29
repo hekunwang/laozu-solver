@@ -17,6 +17,8 @@
 .talent-select-wrap{flex:none}
 button.talent-select-trigger{display:flex;align-items:center;gap:.28em;padding:.1rem .3rem;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);text-align:left}
 .talent-selected-name{width:calc(4em + 1px);width:calc(4ic + 1px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-selected-name.talent-name-deprecated{width:auto}
+.talent-deprecated-suffix{margin-inline-start:.2em;color:var(--muted);font-size:.85em}
 .talent-description{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .talent-picker .talent-search input,.talent-picker .talent-result{font-family:inherit;font-size:.85em}
 .talent-picker .talent-result-name{font-weight:inherit}

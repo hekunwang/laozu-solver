@@ -19,7 +19,8 @@ const localStorage = {
 const start = bundle.indexOf('var g0');
 const mount = bundle.lastIndexOf(',Ha=document.getElementById');
 assert(start >= 0 && mount > start);
-vm.runInNewContext(bundle.slice(start, mount) + ';', {
+vm.runInNewContext(bundle.slice(start, mount) +
+  ';window.prepareIncumbent=awPrepareIncumbentRequest;window.matchLayoutCopies=awMatchLayoutCopies;', {
   window, localStorage, console, atob, Uint8ClampedArray, navigator: {hardwareConcurrency: 4},
   B: (object, key, value) => { object[key] = value; }, setTimeout: () => 0, clearTimeout() {}
 });
@@ -82,6 +83,23 @@ assert.throws(() => select([12021, 12021], []), /重复/);
 assert.throws(() => select([...limited, 12001, 12002], []), /四格/);
 
 const board = {rows: 6, cols: 7, blocked: []};
+
+// A previous screenshot numbers the same equipment in screenshot order. A
+// valid incumbent must retain the level originally shown at each location.
+const equipId = 150107;
+const shape = catalog.shapes.find(row => row.id === catalog.equips.find(eq => eq.id === equipId).shapeId);
+const prior = [4, 5].map((awakenLevel, copyIndex) => ({equipId, copyIndex, awakenLevel,
+  cells: shape.cells.map(([row, col]) => row * 7 + col + copyIndex * 3)}));
+const stock = {[equipId]: 2}, options = {kind: 'power', awaken: {[equipId]: [5, 4]}};
+const frozenPrior = plain(prior);
+const prepared = window.prepareIncumbent({board, holdings: [{equipId, count: 2}], objective: options}, {pieces: prior});
+assert.deepEqual(plain(prepared.incumbents[0].pieces), frozenPrior.map(piece => ({...piece, copyIndex: 1 - piece.copyIndex})));
+assert.deepEqual(plain(prior), frozenPrior);
+assert.deepEqual(plain(window.matchLayoutCopies(prior, stock, options)), {copies: [1, 0]});
+assert.deepEqual(plain(window.matchLayoutCopies([prior[0]], stock, options)), {copies: [1]});
+assert.deepEqual(plain(window.matchLayoutCopies(prior, {[equipId]: 1}, options)), {equipId, level: null});
+assert.deepEqual(plain(window.matchLayoutCopies(prior, stock, {...options, awaken: {[equipId]: [5, 5]}})), {equipId, level: 4});
+
 let placements = 0;
 function checkPieces(options, equipment, expected) {
   const engines = [app, worker.engine].map(engine => ({engine, compiled: engine.compile(catalog, options)}));
@@ -147,6 +165,37 @@ for (const [id, rate, attr, value] of [
 assert.match(catalog.acquiredTalents.find(row => row.id === 204004).desc, /7\.5%/);
 for (const [id, text] of [[104,'无法返还'],[207,'并附加自身10%'],[208,'并附加自身30%'],[320,'最多5层']]) {
   assert(catalog.tips.find(row => row.id === id).desc.includes(text));
+}
+// Exercise local adjacency in both directions, a distant aura recipient, and
+// rollback of a blocked move. Check every attribute, even those with zero weight.
+for(const engine of [app, worker.engine]){
+  const options={...select([12001], [208006]),awaken:{150104:[3]}};
+  const equipment=examples([150104,140102,140101,140301,140309,140603]);
+  const compiled=engine.compile(catalog,options);
+  const table=engine.tableBuilder(catalog.shapes.filter(shape=>equipment.some(eq=>eq.shapeId===shape.id)),board);
+  const candidates=equipment.map((eq,index)=>({...eq,index,equipId:eq.id,copyIndex:0,
+    awakenLevel:index===0?3:0,equipIndex:compiled.equipIndexById.get(eq.id+':'+(index===0?3:0))}));
+  const layout=new engine.Layout(compiled,table,candidates);
+  function at(item,row,col){
+    const range=table.byShape.get(candidates[item].shapeId);
+    for(let i=range.start;i<range.end;i++)if(table.anchorRow[i]===row&&table.anchorCol[i]===col)return i;
+    throw Error('Missing test placement');
+  }
+  function check(){
+    const {values,pieceScore}=layout.scoring,prior=values.slice(),scores=pieceScore.slice(),total=layout.total;
+    layout.recomputeAll();
+    assert.deepEqual(values,prior);
+    assert.deepEqual(pieceScore,scores);
+    assert(Math.abs(layout.total-total)<1e-7);
+  }
+  for(const [item,row,col]of [[5,2,4],[0,0,0],[1,0,2],[2,1,2],[4,4,5],[3,1,3]]){
+    assert(layout.place(item,at(item,row,col)));check();
+  }
+  assert(layout.move(3,at(3,4,4)));check();
+  assert.equal(layout.move(2,at(2,0,2)),false);check();
+  for(const item of [0,3,2,1,4,5]){
+    assert(layout.remove(item)>=0);check();
+  }
 }
 console.log(JSON.stringify({suite:'formal-talent-scoring', placements, forms:allForms.length,
   comparison:['detailed','incremental','solver worker'], innate:catalog.talents.length,

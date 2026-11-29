@@ -4,7 +4,7 @@
 // component-scoped signal hook in the upstream bundle.
 function talentReviewPanelRuntime(){
   function reviewName(row){
-    return r('span',{class:talentQualityClass(row),children:row.name});
+    return talentNameNode(row);
   }
   function talentReviewCrop({box}){
     const source=V?.canvas;
@@ -61,9 +61,9 @@ function talentReviewPanelRuntime(){
         'aria-pressed':region?picked:undefined,onClick:()=>setPicked(row.id),children:reviewName(row)},row.id);
     };
     const candidates=entry.candidates.map(candidate=>byId.get(candidate.id)).filter(row=>row&&!occupied.has(row.id));
-    const term=query.value.trim().toLowerCase();
+    const term=talentCleanName(query.value).trim().toLowerCase();
     const results=browse.value?rows.filter(row=>!occupied.has(row.id)&&
-      (!term||row.name.includes(term)||String(row.id).includes(term))):[];
+      (!term||talentCleanName(row.name).toLowerCase().includes(term)||String(row.id).includes(term))):[];
     return r('div',{class:'talent-review-decision',children:[
       r('div',{class:'talent-decision-heading',children:[
         r('strong',{children:region?'待裁决 · 未定位的天赋':'待裁决 · '+title}),
@@ -73,7 +73,7 @@ function talentReviewPanelRuntime(){
       !entry.bbox&&showOriginal.value?r(talentReviewCrop,{box:null}):null,
       candidates.length?r('div',{class:'talent-review-options','aria-label':'候选天赋',children:candidates.map(option)}):null,
       staged.length?r('div',{class:'talent-review-options','aria-label':'已补选天赋',children:staged.map(id=>{
-        const row=byId.get(id);return row&&button([reviewName(row),' ×'],()=>setPicked(id),{'aria-label':'移除'+row.name});
+        const row=byId.get(id);return row&&button([reviewName(row),' ×'],()=>setPicked(id),{'aria-label':'移除'+talentCleanName(row.name)});
       })}):null,
       r('div',{class:'talent-review-options',children:[
         button(browse.value?'收起天赋列表':(region?'补选天赋':'从全部天赋选择'),()=>{

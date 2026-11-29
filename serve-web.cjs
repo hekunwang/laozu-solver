@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),zlib=require('node:zlib');
-const MIME={'.webmanifest':'application/manifest+json; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8','.wasm':'application/wasm','.gz':'application/gzip','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const {staticSecurityHeaders}=require('./offline-support.cjs');
+const MIME={'.webmanifest':'application/manifest+json; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8','.wasm':'application/wasm','.gz':'application/gzip','.webp':'image/webp','.pack':'application/octet-stream','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
 function basePath(value='/'){
   if(!value.startsWith('/')||/[?#\\\0]/.test(value)||value.split('/').some(part=>part==='.'||part==='..'))throw Error('Invalid static base path');
   return value.endsWith('/')?value:value+'/';
@@ -32,8 +33,8 @@ function createStaticServer({root=path.join(__dirname,'web'),base='/',gzip=true}
       cached={data,etag:'"'+crypto.createHash('sha256').update(data).digest('hex')+'"'};
       if(cache.size>=128)cache.clear();cache.set(key,cached);
     }
-    const immutable=/^assets\/[^/]+\.[a-f0-9]{12}\.(?:js|css)$/.test(name);
-    const headers={'Content-Type':mime,'Cache-Control':immutable?'public, max-age=31536000, immutable':'no-cache',ETag:cached.etag,Vary:'Accept-Encoding','X-Content-Type-Options':'nosniff',...(encode?{'Content-Encoding':'gzip'}:{})};
+    const immutable=/^board-photo\/[a-f0-9]{16}\/(?:gallery\.pack|images\/(?:empty|\d{6})\.webp)$/.test(name)||/^assets\/[^/]+\.[a-f0-9]{12}\.(?:js|css|png)$/.test(name);
+    const headers={'Content-Type':mime,'Cache-Control':immutable?'public, max-age=31536000, immutable':'no-cache',ETag:cached.etag,Vary:'Accept-Encoding',...staticSecurityHeaders,...(encode?{'Content-Encoding':'gzip'}:{})};
     if(String(req.headers['if-none-match']||'').split(',').some(value=>value.trim()==='*'||value.trim().replace(/^W\//,'')===cached.etag)){res.writeHead(304,headers);return res.end();}
     res.writeHead(200,{...headers,'Content-Length':cached.data.length});res.end(req.method==='HEAD'?undefined:cached.data);
   });

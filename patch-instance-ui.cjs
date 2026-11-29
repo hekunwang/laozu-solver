@@ -1,5 +1,40 @@
 'use strict';
 
+function awMatchLayoutCopies(pieces, holdings, options) {
+  const groups = new Map();
+  const copies = new Array(pieces.length);
+  const requiredLevels = new Array(pieces.length);
+  for (const [index, piece] of pieces.entries()) {
+    const id = piece.equipId;
+    let group = groups.get(id);
+    if (!group) {
+      const count = holdings[id] || 0;
+      group = {levels: Array.from({length:count}, (_, copy) => awLevel(options, id, copy)),
+        used: new Set(), needed: 0};
+      groups.set(id, group);
+    }
+    if (++group.needed > group.levels.length) return {equipId: id, level: null};
+    const level = awPieceLevel(piece, options);
+    requiredLevels[index] = level;
+    // Keep matching numbers where possible. Screenshot numbering reflects its
+    // discovery order, so the other placements match by equipment and level.
+    const preferred = piece.copyIndex ?? 0;
+    if (group.levels[preferred] === level && !group.used.has(preferred)) {
+      copies[index] = preferred;
+      group.used.add(preferred);
+    }
+  }
+  for (const [index, piece] of pieces.entries()) {
+    if (copies[index] !== undefined) continue;
+    const group = groups.get(piece.equipId), level = requiredLevels[index];
+    const copy = group.levels.findIndex((value, i) => value === level && !group.used.has(i));
+    if (copy < 0) return {equipId: piece.equipId, level};
+    copies[index] = copy;
+    group.used.add(copy);
+  }
+  return {copies};
+}
+
 module.exports=function patchInstanceUI({app,change}){
   const manifest=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'data/manifest.json'),'utf8'));
   const preview=manifest.channel==='prerelease'&&manifest.localOnly===true&&process.argv.includes('--local-preview');
@@ -18,7 +53,14 @@ module.exports=function patchInstanceUI({app,change}){
   const panel=`
 function awSetCopy(id,copy,level){const normalized=awRestore(Aw.value,ae.value),items=normalized[id]||[];if(copy<0||copy>=items.length)return;items[copy]=level;Aw.value=awValidate(normalized);K();}
 function awLevelForPiece(piece){return awPieceLevel(piece,{awaken:Aw.value});}
-function awLayoutAwakenMatches(pieces){return pieces.every(piece=>awLevelForPiece(piece)===awLevel({awaken:Aw.value},piece.equipId,piece.copyIndex??0));}
+${awMatchLayoutCopies.toString()}
+function awLayoutStockMismatch(pieces,options=We.value){
+  const result=awMatchLayoutCopies(pieces,ae.value,options);
+  if(result.copies)return null;
+  const name=gl.get(result.equipId)?.name??String(result.equipId);
+  if(result.level===null)return name+'的持有数量不足';
+  return name+'的'+(result.level===0?'未觉醒':'觉醒 '+result.level+' ')+'数量不足';
+}
 function awMetadata(piece,fallbackCopy=0){const out={copyIndex:Number.isInteger(piece.copyIndex)?piece.copyIndex:fallbackCopy};if(Number.isInteger(piece.awakenLevel))out.awakenLevel=piece.awakenLevel;return out;}
 function bl(){
   const levels=Aw.value,items=wl().filter(eq=>AWDB[eq.id]);
@@ -34,14 +76,12 @@ function bl(){
 `;
   app=change(app,app.slice(start,end),panel);
   app=change(app,'ls=({score:t,live:e})=>e===null?null:',
-    'ls=({score:t,live:e,mismatch:s})=>s?r("span",{class:"warn",children:" · 觉醒等级与当前配置不同，暂不比较"}):e===null?null:');
+    'ls=({score:t,live:e,mismatch:s})=>s?r("span",{class:"warn",children:[" · 暂不对照（",s,"）"]}):e===null?null:');
+  app=change(app,'y=t&&(d==="saved"||d==="current"&&I)?h(t.pieces):null',
+    'y=t&&!e0.value&&(d==="saved"||d==="current"&&I)?h(t.pieces):null');
   app=change(app,'r(ls,{score:b,live:y})',
-    'r(ls,{score:b,live:y,mismatch:!awLayoutAwakenMatches(A)||(t&&!awLayoutAwakenMatches(t.pieces))})',2);
+    'r(ls,{score:b,live:(d==="saved"?S:$0.value)?null:y,mismatch:y===null?null:awLayoutStockMismatch(A)||awLayoutStockMismatch(t.pieces)})',2);
   app=change(app,'按当前口径得分 ','摆盘得分 ',2);
-  app=change(app,'p=ie.value,g=$0.value,w=g?null:ns.value',
-    'p=ie.value,g=$0.value||(ns.value&&(!awLayoutAwakenMatches(ns.value)||!awLayoutAwakenMatches(t.pieces))?"觉醒等级与当前配置不同":null),w=g?null:ns.value');
-  app=change(app,'之前摆盘与背包配置不符（','摆盘与当前配置不符（');
-  app=change(app,'改回背包配置或重新截图导入即可恢复','调整配置或重新截图导入即可恢复');
 
   // Preserve identity and level in imported, bookmarked and restored layouts.
   app=change(app,'const e=new Set,s=[];for(const a of t){',

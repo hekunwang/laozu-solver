@@ -185,12 +185,13 @@ app=change(app,'function ol(){const t=v1.value;if(!t)return null;',
 app=change(app,'children:"跳过自动定位，手动校正"})]}):r(ol,{})',
   'children:"跳过自动定位，手动校正"}),r(unifiedTalentReviewPanel,{})]}):r(ol,{})');
 ({app,worker}=require('./patch-acquired-talents.cjs')({app,worker,change,catalog,attributes:JSON.parse(read('data/Attribute.json'))}));
-app=require('./talent-picker.cjs')({app,change});
+app=require('./talent-picker.cjs')({app,change,acquiredTalents:catalog.acquiredTalents,
+  rawAcquiredTalents:JSON.parse(read('data/AcquiredAbility.json'))});
 app=require('./patch-worker-lifecycle.cjs')({app,change});
 app=require('./patch-state-ui-safety.cjs')({app,change});
 app=change(app,'机制与公式见 docs/GAME_DATA.md。本工具不修改游戏、不与服务端交互。','战力目标为法宝模型分，非游戏面板总战力。本工具不修改游戏、不与服务端交互。');
 app = change(app, '__LOCAL_WORKER__', JSON.stringify(worker));
-app=require('./compact-solver-tables.cjs').compactSolverTables(app,worker);
+app=require('./compact-solver-tables.cjs').compactSolverTables(app,worker,catalog);
 app=require('./compact-recognition-tables.cjs')(app);
 const resourceManifest=JSON.parse(read('data/manifest.json'));
 if(resourceManifest.channel==='formal'){
@@ -200,7 +201,7 @@ if(resourceManifest.channel==='prerelease'){
   if(!resourceManifest.localOnly||!process.argv.includes('--local-preview'))throw new Error('Prerelease is local-only');
   app=app.replaceAll('wydl-bag:v1','wydl-bag:prerelease-'+resourceManifest.resourceVersion+':v1');
 }
-app=require('./patch-recognition-reliability.cjs')({app,change,emitWorker:({source})=>{
+app=require('./patch-recognition-reliability.cjs')({app,change,catalog,awakening,emitWorker:({source})=>{
   const crypto=require('node:crypto');
   const name='recognition-worker.'+crypto.createHash('sha256').update(source).digest('hex').slice(0,12)+'.js';
   const directory=path.join(root,'assets');
@@ -208,6 +209,7 @@ app=require('./patch-recognition-reliability.cjs')({app,change,emitWorker:({sour
   fs.writeFileSync(path.join(directory,name),source);
   return './assets/'+name;
 }});
+app=require('./board-photo-package.cjs').addPhotoBoard(app,change);
 // Show ownership only for red equipment, in both the expanded description and
 // the desktop hover text. Apply after packaging recognition to keep its bytes.
 app=change(app,'function xs({equip:t,descKey:e}){const s=',

@@ -1,55 +1,69 @@
 'use strict';
 
-// The standalone HTML and the public page both ship the recognition engine
-// in their app code. Record long exact matches instead of sending it twice.
-function sharedSlices(app,worker){
-  const span=80,map=new Map(),parts=[];
-  for(let i=0;i+span<=app.length;i+=span)map.set(app.slice(i,i+span),i);
-  let cursor=0,i=0;
-  while(i+span<=worker.length){
-    const pos=map.get(worker.slice(i,i+span));
-    if(pos===undefined){i++;continue;}
-    let a=pos,b=i,end=i+span,ae=pos+span;
-    while(b>cursor&&a>0&&worker.charCodeAt(b-1)===app.charCodeAt(a-1)){b--;a--;}
-    while(end<worker.length&&ae<app.length&&worker.charCodeAt(end)===app.charCodeAt(ae)){end++;ae++;}
-    if(cursor<b)parts.push(worker.slice(cursor,b));
-    parts.push([a,ae]);cursor=i=end;
-  }
-  if(cursor<worker.length)parts.push(worker.slice(cursor));
-  if(parts.map(p=>typeof p==='string'?p:app.slice(p[0],p[1])).join('')!==worker)throw Error('Worker reconstruction mismatch');
-  return parts;
+// The archived application is a single distribution file. Take complete,
+// uniquely delimited functional sections after all version patches have run.
+function segment(source,first,next){
+  const start=source.indexOf(first),end=source.indexOf(next,start+first.length);
+  if(start<0||end<0||source.indexOf(first,start+first.length)!==-1)throw Error('Recognition section changed: '+first);
+  return source.slice(start,end);
 }
 
-// Emitted into the public page's module scope and called only on image import.
-// Never evaluate generated code on the UI thread. The caller owns the Blob URL.
-function packedGearWorkerUrl(){
-  if(typeof URL.createObjectURL!=='function'||typeof URL.revokeObjectURL!=='function'||typeof atob!=='function')return null;
-  const source=Function.prototype.toString.call(startFabaoPage);
-  if(source.length!==gearWorkerSourceLength)return null;
-  const parts=gearWorkerParts.map(part=>Array.isArray(part)
-    ?source.slice(part[0],part[1])
-    :Uint8Array.from(atob(part),char=>char.charCodeAt(0)));
-  return URL.createObjectURL(new Blob(parts,{type:'text/javascript'}));
+function makeGearWorker(app,handler,catalog,awakening){
+  // Return complete catalog records: callers use the equipment in the result
+  // for manual review and import. Spells, talents and combat rules are unused.
+  const gearCatalog={equips:catalog.equips,shapes:catalog.shapes};
+  const levels=Object.fromEntries(Object.entries(awakening).map(([id,equip])=>[id,{maxLevel:equip.maxLevel}]));
+  const parts=[
+    "'use strict';",
+    'const z='+JSON.stringify(gearCatalog)+',AWDB='+JSON.stringify(levels)+';',
+    'const '+segment(app,'le=6,J=7,',',hn='),
+    'const '+segment(app,'la=t=>{const e=new Set(t.blocked);',',kn='),
+    'const '+segment(app,'Fe={1:"金",',',na='),
+    'const state=value=>({value}),qe=state([]),F1=state(true),N1=state(null),re=state(null),d1=state({}),v1=state(null),me=state(null);let V=null;',
+    'const workerStorage=new Map(),localStorage={getItem:key=>workerStorage.get(key)??null,setItem:(key,value)=>workerStorage.set(key,String(value))};',
+    segment(app,'const ce=JSON.parse(','function pt('),
+    segment(app,'function decodeRecognitionSignatureRows(','function awImportAwaken('),
+    segment(app,'function screenshotElementCertain(','function screenshotManualLayoutValid('),
+    segment(app,'function screenshotImportBoard(','function screenshotGearImportError('),
+    segment(app,'const Tt=t=>',',nl=(mode='),
+    'self.onmessage='+handler.toString()+';self.postMessage({type:"ready"});',
+  ];
+  return parts.join(';\n');
 }
 
-function packageGearWorker(app,worker){
-  const header='function startFabaoPage(){\n';
-  const end='\n}\nconst gearWorkerSourceLength=';
-  // The debug app is itself a public artifact. It can be supplied to tooling
-  // again, so take its original page body instead of nesting another wrapper.
-  if(app.startsWith(header)){
-    const endIndex=app.lastIndexOf(end);
-    if(endIndex<0)throw Error('Incomplete public page wrapper');
-    app=app.slice(header.length,endIndex);
-  }
-  const page=header+app+'\n}';
-  const parts=sharedSlices(page,worker).map(part=>typeof part==='string'
-    ?Buffer.from(part,'utf8').toString('base64'):part);
-  const blobParts=parts.map(part=>Array.isArray(part)
-    ?Buffer.from(page.slice(part[0],part[1]),'utf8'):Buffer.from(part,'base64'));
-  if(!Buffer.concat(blobParts).equals(Buffer.from(worker,'utf8')))throw Error('Packed Worker bytes differ');
-  return page+'\nconst gearWorkerSourceLength='+page.length+';\nconst gearWorkerParts='
-    +JSON.stringify(parts)+';\n'+packedGearWorkerUrl.toString()+'\nstartFabaoPage();\n';
+// Keep the page's synchronous awakening API and learned-signature storage
+// intact. Its two reference libraries initialize only when that API is used.
+// Automatic recognition and manual candidate adjudication use the Worker.
+function makeGearPage(app,review){
+  const modelStart=app.indexOf("const ce=JSON.parse(");
+  const modelEnd=app.indexOf(',fe=ce.geometry,',modelStart);
+  if(modelStart<0||modelEnd<0)throw Error('Recognition model boundary changed');
+  const model=require('node:vm').runInNewContext(app.slice(modelStart+'const ce='.length,modelEnd));
+  const recognition=segment(app,'const ce=JSON.parse(','const Pa=-1,ws=');
+  const signatureInit=segment(recognition,'ot=decodeRecognitionSignatureRows(', ',dt=ce.thresholds');
+  const signatureUpdates=segment(recognition,'ot.splice(', 'function Er(');
+  const thresholds={signatureMaxDistance:model.thresholds.signatureMaxDistance,signatureMinMargin:model.thresholds.signatureMinMargin};
+  const client=[
+    'const '+segment(recognition,'qa=t=>{const e=t.data,s=t.width;',',is=new Float64Array('),
+    'const J1=t=>({ox:0,oy:0,pw:t.w/J,ph:t.h/le})',
+    'const '+segment(recognition,'S0=z.equips.filter(', ',Ca=new Map'),
+    'const '+segment(recognition,'n1=(t,e)=>{let s=0;',',ot='),
+    'const dt='+JSON.stringify(thresholds)+','+segment(recognition,'Fa="', ';ot.splice('),
+    'let signatureLibrary;function pageGearSignatures(){if(signatureLibrary)return signatureLibrary;const '+signatureInit+';'+signatureUpdates+'return signatureLibrary=ot;}',
+    segment(recognition,'function Er(t,e){','const hs=ce.geometry').replace('cs(t,e,ot)','cs(t,e,pageGearSignatures())'),
+    segment(recognition,'function screenshotEnforceResolvedRedLimits(','function Vr('),
+    segment(recognition,'const croppedElementNames=','function croppedBoardGrid('),
+    segment(recognition,'function paintCroppedBoardNumber(','function croppedBoardElementReader('),
+  ].join(';\n')+';\n';
+  app=app.replace(recognition,()=>client);
+  const zeroTable=segment(app,'const AW_ZERO_SAMPLES=',';\n// Local-only recognition');
+  app=app.replace(zeroTable,()=>`let storedZeroSamples;function pageZeroSamples(){return storedZeroSamples??=(`+
+    zeroTable.slice('const AW_ZERO_SAMPLES='.length).trim()+');}\n');
+  app=app.replace("if(typeof AW_ZERO_SAMPLES==='undefined'||AW_ZERO_SAMPLES.version!==1)return false;",
+    "const AW_ZERO_SAMPLES=pageZeroSamples();if(AW_ZERO_SAMPLES.version!==1)return false;");
+  const adjudication=segment(app,'function screenshotElementCertain(','function screenshotManualLayoutValid(');
+  app=app.replace(adjudication,()=>review.toString()+
+    "\nconst screenshotOpenSuggestions=request=>reviewScreenshotInWorker('open',request),screenshotChooseSuggestion=index=>reviewScreenshotInWorker('choose',index),screenshotUndoSuggestion=()=>reviewScreenshotInWorker('undo');\n");
+  return app;
 }
-
-module.exports={packageGearWorker,sharedSlices};
+module.exports={makeGearWorker,makeGearPage};

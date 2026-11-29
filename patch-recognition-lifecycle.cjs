@@ -180,6 +180,7 @@ function cancelImportRecognition() {
 
 function resetScreenshotImport() {
   h0++;
+  cancelImportPointer?.();
   screenshotTalentReview.reset();
   cancelImportRecognition();
   Pe?.cancel(); Pe = null;
