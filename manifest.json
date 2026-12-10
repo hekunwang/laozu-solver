@@ -3,14 +3,14 @@
   "resourceVersion": "2612051227",
   "builtForDate": "2026-12-07",
   "offline": {
-    "version": "9a3ad0740926c6ebb79e",
-    "pageVersion": "928977b474df206eb5b9",
+    "version": "3e2a1352cef014afbf96",
+    "pageVersion": "c50b5cf17b1aaff5fb07",
     "serviceWorker": "./sw.js",
     "manifest": "./app.webmanifest",
     "resources": 11,
     "strategy": "manifest-validated navigation; immutable asset cache; offline fallback; nonblocking release activation"
   },
-  "app": "./assets/app.2ad14ef26ed0.js",
+  "app": "./assets/app.25ce728ac7b4.js",
   "stylesheet": "./assets/app.f5cf1e889c94.css",
   "recognitionWorker": "./assets/recognition-worker.d2498ed8c491.js",
   "innateTalentHotfixVersion": "2611251802",
@@ -45,12 +45,12 @@
     {
       "name": "index.html",
       "bytes": 3578,
-      "sha256": "275f2e7544187ce217c9a37fafef9e04d32b247c03f517800b125f908980522f"
+      "sha256": "744d83904fdb13fed45323c94c78f877751237e06f620818e3b53c6d0a7e1e5c"
     },
     {
-      "name": "assets/app.2ad14ef26ed0.js",
-      "bytes": 915360,
-      "sha256": "2ad14ef26ed0883e94bb8d95be00f3784a0e40c50eb88f56366919de1403e26d"
+      "name": "assets/app.25ce728ac7b4.js",
+      "bytes": 916497,
+      "sha256": "25ce728ac7b46bc44818aee7e995290807829db54ce7f0eeea3d08e04c665748"
     },
     {
       "name": "assets/app.f5cf1e889c94.css",
@@ -78,9 +78,9 @@
       "sha256": "f1c46020d7a8c450501ced0642c00e30686a8123093f33e4a12ae3d63593baaf"
     },
     {
-      "name": "assets/exact-worker.2c87fd9b0bd6.js",
-      "bytes": 953512,
-      "sha256": "2c87fd9b0bd61bd9200f49c69a9d304dd2f655e11c1a0cd5d38d38080be00805"
+      "name": "assets/exact-worker.86a8d75e1449.js",
+      "bytes": 953545,
+      "sha256": "86a8d75e1449bf18b984171b20ca6e9b4ccc2793789dca0b94ea53e2e19a5be1"
     },
     {
       "name": "assets/offline-client.4ffcebd0df21.js",
@@ -105,7 +105,7 @@
     {
       "name": "sw.js",
       "bytes": 9235,
-      "sha256": "b9af22d9498da8eec85d3729861c865c1bcea4a799e88dd34f5bd61dbc4f56ff"
+      "sha256": "c2b6e34d75678817990676fc4aa57fb33860b6aa2c1f533b9acb1d0024934783"
     },
     {
       "name": "update.html",
@@ -115,9 +115,9 @@
     {
       "name": "_headers",
       "bytes": 1316,
-      "sha256": "23fcff898ef0c3f848547734b3db3454eb3f5ad0e1d8a129c4709bf3d233a1c8"
+      "sha256": "4ce1266a7044a975507c43ffa4b4ed022e633098d1d9ea3a192e2c7a6ec9c967"
     }
   ],
-  "exactWorker": "./assets/exact-worker.2c87fd9b0bd6.js",
+  "exactWorker": "./assets/exact-worker.86a8d75e1449.js",
   "channel": "prerelease"
 }
