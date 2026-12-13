@@ -1,4 +1,4 @@
-/* fabao offline release 3e2a1352cef014afbf96 */
+/* fabao offline release b002ec92e7d849cb45b8 */
 (function offlineWorker(config) {
   'use strict';
   const base = self.registration.scope;
@@ -39,8 +39,9 @@
       const predecessors=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==cacheName);
       const cache = await caches.open(cacheName);
       // Settle all writes before discarding an incomplete cache.
-      const gearResults = gear ? await download(cache, [gear]) : [];
-      const results = gearResults.concat(await download(cache, resources.filter(row => row !== gear)));
+      const early = resources.filter(row=>row===gear || row.name.startsWith('assets/talent-worker.'));
+      const earlyResults = await download(cache, early);
+      const results = earlyResults.concat(await download(cache, resources.filter(row => !early.includes(row))));
       if (results.some(result => result.status === 'rejected') || !(await complete())) {
         await caches.delete(cacheName);
         throw Error('Offline preparation incomplete');
@@ -88,7 +89,11 @@
     })());
   });
   async function loadNavigation(request) {
-    const cache = await caches.open(cacheName), cached = await cache.match(indexUrl);
+    let cached;
+    try { cached=await (await caches.open(cacheName)).match(indexUrl); }
+    catch { return fetch(request); }
+    if (cached && request.cache === 'default') return cached;
+    let verifiedDigest = false;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), config.navigationTimeoutMs || 4000);
     try {
@@ -103,6 +108,7 @@
       if (!/^[a-f0-9]{20}$/.test(release||'') || !/^[a-f0-9]{64}$/.test(document?.sha256||'')) throw Error('Invalid release manifest');
       if (release === config.pageVersion && cached) return cached;
       const digest = btoa(String.fromCharCode(...document.sha256.match(/../g).map(byte=>parseInt(byte,16))));
+      verifiedDigest = true;
       const latest = await fetch(new Request(base, {
         cache:'no-store',credentials:'same-origin',signal:controller.signal,integrity:'sha256-'+digest
       }));
@@ -112,6 +118,9 @@
       return latest;
     } catch (error) {
       if (cached) return cached;
+      // An unavailable manifest must not leave an evicted homepage unusable.
+      // Never bypass a digest check once a release manifest was accepted.
+      if (!verifiedDigest) return fetch(request);
       throw error;
     } finally { clearTimeout(timer); }
   }
@@ -135,7 +144,7 @@
         const previous = await (await caches.open(name)).match(key);
         if (previous) return previous;
       }
-      return fetch(event.request);
-    })());
+      return null;
+    })().catch(()=>null).then(hit=>hit || fetch(event.request)));
   });
-})({"version":"3e2a1352cef014afbf96","pageVersion":"c50b5cf17b1aaff5fb07","resources":[{"name":"index.html","integrity":"sha256-dE2DkE/bE/7UUyPJTHj4d3USN+BvYggY47U8bQp+Hlw="},{"name":"assets/app.25ce728ac7b4.js","integrity":"sha256-Jc5yise0a8RIGK7n6ZUpCAeCnbVM5/Du6j0I4ExmV0g="},{"name":"assets/app.f5cf1e889c94.css","integrity":"sha256-9c8eiJyUKZbWQAfjGNDIu7IVDJ0uMIktadbSWzq3oVs="},{"name":"assets/recognition-worker.d2498ed8c491.js","integrity":"sha256-0kmO2MSR9GICvXtJPEs4KHiYY+nS29IpysYVYp1bCVk="},{"name":"assets/talent-worker.7365a6b40e68.js","integrity":"sha256-c2WmtA5oy0jDOGQ5WOj5fSvwAzlxS8gqKVWLW1fyx3g="},{"name":"assets/board-photo.9f7204d0eade.js","integrity":"sha256-n3IE0OrecAfZIoUNj9wxfXiBNZE3DAHhwKHXZ2Hr+4I="},{"name":"assets/exact-worker.86a8d75e1449.js","integrity":"sha256-hqjXXhRJvxi5hBcbIMpum0zMJ5N4ncoLlOpT4uGaW+E="},{"name":"assets/offline-client.4ffcebd0df21.js","integrity":"sha256-T/zr0N8hllYhkoOMntLG91TUdfsfBl3D+K6dwr+nZGI="},{"name":"assets/offline-icon-192.fe8f2ce50a08.png","integrity":"sha256-/o8s5QoIy8TyhblNMhx6qq36O2DY5zAmd/NMYybMjaU="},{"name":"assets/offline-icon-512.d7cef0341bf0.png","integrity":"sha256-187wNBvwKsgxRpS17TIQejT8BoesoF0yI3+kFHMHIcQ="},{"name":"app.webmanifest","integrity":"sha256-rY/eEdAqs0BLSRvuLpt1RpuaCC2zwpN/957YmUeD03c="}],"navigationTimeoutMs":4000});
+})({"version":"b002ec92e7d849cb45b8","pageVersion":"9ce0a8607b435c4f2bdb","resources":[{"name":"index.html","integrity":"sha256-ow2Wk9DSb22/cVJW9U7iqWHONnsjJpdugnnVKN1vNAE="},{"name":"assets/app.c9ff2137247d.js","integrity":"sha256-yf8hNyR9u0b46oVBpTxhN33SWntBQxn2h0vNIr4/fe4="},{"name":"assets/app.f5cf1e889c94.css","integrity":"sha256-9c8eiJyUKZbWQAfjGNDIu7IVDJ0uMIktadbSWzq3oVs="},{"name":"assets/recognition-worker.5e94323e3911.js","integrity":"sha256-XpQyPjkR/dAS9O+oqNT4FIMOQTHd1+fJsp+w41v6HDU="},{"name":"assets/talent-worker.91d2ec457eaf.js","integrity":"sha256-kdLsRX6vJ+idv5DORxXHZ+Tq6wIjuy2boX8ThvH1cwY="},{"name":"assets/board-photo.9f7204d0eade.js","integrity":"sha256-n3IE0OrecAfZIoUNj9wxfXiBNZE3DAHhwKHXZ2Hr+4I="},{"name":"assets/exact-worker.f123125966a6.js","integrity":"sha256-8SMSWWamX1/zAIGcsoMko3ll1VSbbceAh86C+e2xFh0="},{"name":"assets/offline-client.3bbf5e40ebeb.js","integrity":"sha256-O79eQOvrP8T+8ndfOuSdiLN8IOjrYIXYuel6gE3pPaw="},{"name":"assets/offline-icon-192.fe8f2ce50a08.png","integrity":"sha256-/o8s5QoIy8TyhblNMhx6qq36O2DY5zAmd/NMYybMjaU="},{"name":"assets/offline-icon-512.d7cef0341bf0.png","integrity":"sha256-187wNBvwKsgxRpS17TIQejT8BoesoF0yI3+kFHMHIcQ="},{"name":"app.webmanifest","integrity":"sha256-rY/eEdAqs0BLSRvuLpt1RpuaCC2zwpN/957YmUeD03c="},{"name":"assets/diagnostic.fc3546954736.js","integrity":"sha256-/DVGlUc2qALP6m/sgXjmiclpxUKj7Lg8IivyzKRpV6Y="}],"navigationTimeoutMs":4000});

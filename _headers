@@ -17,23 +17,25 @@
   Cache-Control: no-cache
 /update.html
   Cache-Control: no-cache
-/assets/app.25ce728ac7b4.js
+/assets/app.c9ff2137247d.js
   Cache-Control: public, max-age=31536000, immutable
 /assets/app.f5cf1e889c94.css
   Cache-Control: public, max-age=31536000, immutable
-/assets/recognition-worker.d2498ed8c491.js
+/assets/recognition-worker.5e94323e3911.js
   Cache-Control: public, max-age=31536000, immutable
-/assets/talent-worker.7365a6b40e68.js
+/assets/talent-worker.91d2ec457eaf.js
   Cache-Control: public, max-age=31536000, immutable
 /assets/board-photo.9f7204d0eade.js
   Cache-Control: public, max-age=31536000, immutable
-/assets/exact-worker.86a8d75e1449.js
+/assets/exact-worker.f123125966a6.js
   Cache-Control: public, max-age=31536000, immutable
-/assets/offline-client.4ffcebd0df21.js
+/assets/offline-client.3bbf5e40ebeb.js
   Cache-Control: public, max-age=31536000, immutable
 /assets/offline-icon-192.fe8f2ce50a08.png
   Cache-Control: public, max-age=31536000, immutable
 /assets/offline-icon-512.d7cef0341bf0.png
   Cache-Control: public, max-age=31536000, immutable
 /board-photo/80fd5e523b7de0db/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/diagnostic.fc3546954736.js
   Cache-Control: public, max-age=31536000, immutable
