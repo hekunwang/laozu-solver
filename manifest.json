@@ -1,18 +1,18 @@
 {
   "format": "laozu-public-web-v1",
-  "resourceVersion": "2612051227",
-  "builtForDate": "2026-12-07",
+  "resourceVersion": "2612081555",
+  "builtForDate": "2026-12-14",
   "offline": {
-    "version": "b002ec92e7d849cb45b8",
-    "pageVersion": "9ce0a8607b435c4f2bdb",
+    "version": "5eb0671b25b1f0d2d1d9",
+    "pageVersion": "587df5df8f4107e29fb1",
     "serviceWorker": "./sw.js",
     "manifest": "./app.webmanifest",
     "resources": 12,
     "strategy": "cache-first navigation; validated reload; background updates; offline fallback"
   },
-  "app": "./assets/app.c9ff2137247d.js",
+  "app": "./assets/app.86bbe3488a4f.js",
   "stylesheet": "./assets/app.f5cf1e889c94.css",
-  "recognitionWorker": "./assets/recognition-worker.5e94323e3911.js",
+  "recognitionWorker": "./assets/recognition-worker.a83780417670.js",
   "innateTalentHotfixVersion": "2611251802",
   "acquiredTalentNameSource": {
     "channel": "formal",
@@ -25,32 +25,34 @@
     "status": "ready",
     "scope": "fixed-vocabulary",
     "delivery": "bundled-worker-v1",
-    "bundleVersion": "91d2ec457eaf27e89dbf",
-    "worker": "./assets/talent-worker.91d2ec457eaf.js",
+    "bundleVersion": "ce125477556b988332ae",
+    "worker": "./assets/talent-worker.ce125477556b.js",
     "glyphSchemaVersion": 1,
-    "glyphCount": 529,
-    "wordCount": 601,
+    "glyphCount": 530,
+    "wordCount": 604,
     "glyphSize": 20,
-    "glyphBits": 2
+    "glyphBits": 2,
+    "vocabularyVersion": "2612081555"
   },
   "boardPhoto": {
-    "version": "80fd5e523b7de0db",
+    "version": "a3c5397e48c2efa0",
     "images": 380,
-    "bytes": 3796730,
-    "pack": "./board-photo/80fd5e523b7de0db/gallery.pack",
-    "packBytes": 3803036,
-    "sha256": "0778596e2ef4853619b308e6453788479dab36bc2c68a451d2e0353afe1fb2a0"
+    "bytes": 3805622,
+    "pack": "./board-photo/a3c5397e48c2efa0/gallery.pack",
+    "packBytes": 3811929,
+    "sha256": "de8155e369f9d8f52a963efdc5a8f7c9725a2d157fe458ec3f0628a9d54db504",
+    "spriteVersion": "2612081555"
   },
   "files": [
     {
       "name": "index.html",
-      "bytes": 3578,
-      "sha256": "a30d9693d0d26f6dbf715256f54ee2a961ce367b2326976e8279d528dd6f3401"
+      "bytes": 3502,
+      "sha256": "5200e0ff3e03b56ffa7c26736c164bafb94e823909ff1d0da89924fd3e2fb988"
     },
     {
-      "name": "assets/app.c9ff2137247d.js",
-      "bytes": 816805,
-      "sha256": "c9ff2137247dbb46f8ea8541a53c61377dd25a7b414319f6874bcd22be3f7dee"
+      "name": "assets/app.86bbe3488a4f.js",
+      "bytes": 818125,
+      "sha256": "86bbe3488a4f8ff453b2235981b16aa5f66479bf0449e241054a4a5dcb1d9757"
     },
     {
       "name": "assets/app.f5cf1e889c94.css",
@@ -58,19 +60,19 @@
       "sha256": "f5cf1e889c942996d64007e318d0c8bbb2150c9d2e30892d69d6d25b3ab7a15b"
     },
     {
-      "name": "assets/recognition-worker.5e94323e3911.js",
-      "bytes": 503468,
-      "sha256": "5e94323e3911fdd012f4efa8a8d4f814830e4131ddd7e7c9b29fb0e35bfa1c35"
+      "name": "assets/recognition-worker.a83780417670.js",
+      "bytes": 512553,
+      "sha256": "a83780417670b4e36ce9994c46659c10b891ebe7c8ee7463788773a77f1175c7"
     },
     {
-      "name": "assets/talent-worker.91d2ec457eaf.js",
-      "bytes": 197673,
-      "sha256": "91d2ec457eaf27e89dbf90ce4715c767e4eaeb0223bb2d9ba17f1386f1f57306"
+      "name": "assets/talent-worker.ce125477556b.js",
+      "bytes": 198117,
+      "sha256": "ce125477556b988332aeac7b3a1a3e7afe3ece63ba02ac31fd6dc68e9ed283c1"
     },
     {
-      "name": "assets/board-photo.9f7204d0eade.js",
-      "bytes": 20437,
-      "sha256": "9f7204d0eade7007d922850d8fdc317d78813591370c01e1c0a1d76761ebfb82"
+      "name": "assets/board-photo.efe1e55a40a3.js",
+      "bytes": 21512,
+      "sha256": "efe1e55a40a3300d087a787a3cb08ff61bcfd05425b7d492c3f6f322be8ebbb1"
     },
     {
       "name": "SOURCE_NOTICES.txt",
@@ -78,9 +80,9 @@
       "sha256": "f1c46020d7a8c450501ced0642c00e30686a8123093f33e4a12ae3d63593baaf"
     },
     {
-      "name": "assets/exact-worker.f123125966a6.js",
-      "bytes": 478797,
-      "sha256": "f123125966a65f5ff300819cb28324a37965d5549b6dc78087ce82f9edb1161d"
+      "name": "assets/exact-worker.8cd4523b8487.js",
+      "bytes": 479163,
+      "sha256": "8cd4523b8487c9877eab742651cdf4e65867f3b0254f2c2a8d23577114a51983"
     },
     {
       "name": "assets/offline-client.3bbf5e40ebeb.js",
@@ -105,7 +107,7 @@
     {
       "name": "sw.js",
       "bytes": 9851,
-      "sha256": "cc92a5b2341532fdf4bcd0ce9d8ab8fe85a81308a4a4e59fcf275aef88021e3c"
+      "sha256": "88f9d0ffeece38009aa58dff93da0e86c2045169f4990d3d9246b7fa8d25d84f"
     },
     {
       "name": "update.html",
@@ -115,7 +117,7 @@
     {
       "name": "_headers",
       "bytes": 1404,
-      "sha256": "0987834a619165889a23ccbc577fcaad98c25f0e1aabd332a35c395978de5b48"
+      "sha256": "88133cbfcc0e9fa0b1a527db847a779136693057e9987794a102a9cf1b327e8a"
     },
     {
       "name": "assets/diagnostic.fc3546954736.js",
@@ -123,6 +125,6 @@
       "sha256": "fc3546954736a802cfea6fec8178e689c969c542a3ecb83c222bf2cca46957a6"
     }
   ],
-  "exactWorker": "./assets/exact-worker.f123125966a6.js",
-  "channel": "prerelease"
+  "exactWorker": "./assets/exact-worker.8cd4523b8487.js",
+  "channel": "formal"
 }
