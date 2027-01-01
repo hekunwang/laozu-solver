@@ -1,0 +1,130 @@
+name: Publish web release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The web tree keeps old hashed files for cached clients. Package the current
+# manifest only. A second push with the same manifest reuses the existing tag.
+concurrency:
+  group: web-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify and package the published web build
+        id: build
+        env:
+          TZ: UTC
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+          const {createHash} = require('node:crypto');
+          const {execFileSync} = require('node:child_process');
+          const sha = data => createHash('sha256').update(data).digest('hex');
+          const src = fs.realpathSync('web');
+          const stage = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'laozu-web-'));
+          const files = new Set();
+
+          function copy(name, digest) {
+            assert(/^[a-zA-Z0-9_.-]+(\/[a-zA-Z0-9_.-]+)*$/.test(name) &&
+              path.normalize(name) === name && !name.startsWith('.') &&
+              !files.has(name), 'Unexpected or repeated path: ' + name);
+            const source = path.join(src, name);
+            assert.equal(fs.realpathSync(source), source);
+            const data = fs.readFileSync(source);
+            if (digest !== undefined) assert.equal(sha(data), digest, name);
+            const file = 'web/' + name;
+            const dest = path.join(stage, file);
+            fs.mkdirSync(path.dirname(dest), {recursive: true});
+            fs.writeFileSync(dest, data, {flag: 'wx', mode: 0o644});
+            fs.utimesSync(dest, 946684800, 946684800);
+            files.add(name);
+            return data;
+          }
+
+          const raw = copy('manifest.json');
+          const m = JSON.parse(raw);
+          assert.equal(m.format, 'laozu-public-web-v1');
+          assert.equal(m.channel, 'formal');
+          assert.match(m.builtForDate, /^\d{4}-\d{2}-\d{2}$/);
+          assert.match(m.resourceVersion, /^\d+$/);
+          assert.match(m.offline.pageVersion, /^[0-9a-f]+$/);
+          for (const entry of m.files) {
+            assert.match(entry.sha256, /^[0-9a-f]{64}$/);
+            assert.equal(copy(entry.name, entry.sha256).length, entry.bytes, entry.name);
+          }
+          for (const file of ['index.html', 'SOURCE_NOTICES.txt', 'sw.js', m.app, m.stylesheet,
+                              m.exactWorker, m.recognitionWorker, m.talentOcr.worker]) {
+            assert(files.has(file.replace(/^\.\//, '')), 'Missing ' + file);
+          }
+          // Verify both the offline gallery and each on-demand image.
+          const gallery = m.boardPhoto;
+          assert.match(gallery.sha256, /^[0-9a-f]{64}$/);
+          const pack = copy(gallery.pack.replace(/^\.\//, ''), gallery.sha256);
+          let offset = 4 + pack.readUInt32BE(0);
+          const index = JSON.parse(pack.subarray(4, offset));
+          assert.equal(index.version, gallery.version);
+          assert.equal(index.images.length, gallery.images);
+          for (const [id, length] of index.images) {
+            assert(/^(empty|\d+)$/.test(id) && Number.isSafeInteger(length) && length > 0);
+            const image = path.join(path.dirname(gallery.pack), 'images', id + '.webp');
+            assert(copy(image).equals(pack.subarray(offset, offset + length)), image);
+            offset += length;
+          }
+          assert.equal(offset, pack.length);
+
+          const tag = 'web-' + m.builtForDate.replaceAll('-', '') + '-' + sha(raw).slice(0, 12);
+          const zip = path.join(stage, 'laozu-' + tag + '.zip');
+          const input = [...files].sort().map(name => 'web/' + name + '\n').join('');
+          execFileSync('zip', ['-X', '-q', zip, '-@'], {cwd: stage, input});
+          execFileSync('unzip', ['-tq', zip]);
+          assert(fs.statSync(zip).size <= 300000000);
+          const checksum = sha(fs.readFileSync(zip));
+          const notes = path.join(stage, 'release.md');
+          fs.writeFileSync(notes, [
+            '《我要当老祖》法宝摆盘工具网页版，数据日期为 ' + m.builtForDate + '。',
+            '', '- 正式服资源 ' + m.resourceVersion, '- 页面版本 ' + m.offline.pageVersion,
+            '- ZIP SHA-256 ' + checksum, '',
+            '附件为可直接部署的网页包。解压后使用 web 目录，入口为 index.html。',
+            '项目及素材来源见包内 SOURCE_NOTICES.txt。'
+          ].join('\n') + '\n');
+          console.log(tag, files.size + ' files, SHA-256', checksum);
+          for (const [key, value] of Object.entries({tag, zip, notes, date: m.builtForDate})) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, key + '=' + value + '\n');
+          }
+          NODE
+
+      - name: Publish one ZIP per web version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.build.outputs.tag }}
+          ZIP: ${{ steps.build.outputs.zip }}
+          NOTES: ${{ steps.build.outputs.notes }}
+          BUILD_DATE: ${{ steps.build.outputs.date }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json url --jq '.url' > /dev/null 2>&1; then
+            echo "Release $TAG already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --latest \
+            --title "老祖法宝模拟器 · $BUILD_DATE" --notes-file "$NOTES"
